@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vireon Protocol — Personalized Wellness Assessment</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:#fff;color:#0c1512;min-height:100dvh;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+.wrapper{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100vh;max-width:440px;margin:0 auto;padding:32px 24px;
+}
+
+/* Green badge */
+.badge{
+  display:inline-flex;align-items:center;
+  border:1px solid rgba(21,128,61,.3);background:#ecfdf5;
+  padding:8px 16px;border-radius:9999px;
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#15803d;
+  margin-bottom:20px;text-align:center;
+}
+
+/* Doctor badge */
+.doctor-badge{display:flex;flex-direction:column;align-items:center;gap:8px}
+.doctor-avatar{
+  width:64px;height:64px;border-radius:50%;border:2px solid #15803d;object-fit:cover;
+}
+.doctor-name{font-size:14px;font-weight:600;color:#1f2937}
+.doctor-label{font-size:12px;font-weight:500;color:#15803d}
+
+/* Headline */
+h1{
+  margin-top:24px;text-align:center;font-size:26px;font-weight:800;
+  line-height:1.15;color:#0c1512;letter-spacing:-.025em;
+}
+
+/* Descriptions */
+.desc{margin-top:16px;text-align:center;font-size:15px;line-height:1.65;color:#444}
+.desc strong{font-weight:600;color:#0c1512}
+.desc-sm{margin-top:16px;text-align:center;font-size:14px;line-height:1.65;color:#555}
+.desc-sm strong{font-weight:600;color:#0c1512}
+
+/* Stars */
+.stars-row{display:flex;align-items:center;gap:2px;margin-top:24px}
+.social-proof{margin-top:6px;text-align:center;font-size:13px;font-weight:600;color:#15803d}
+
+/* CTA */
+.cta{
+  display:block;width:100%;max-width:400px;margin-top:24px;
+  background:#15803d;color:#fff;text-align:center;
+  padding:16px 0;border-radius:12px;
+  font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  box-shadow:0 6px 20px -6px rgba(21,128,61,.4);
+  transition:background .2s,transform .2s;cursor:pointer;border:none;
+}
+.cta:hover{background:#166534}
+.cta:active{transform:scale(.98)}
+
+/* Footer icons */
+.footer-icons{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-top:12px;font-size:12px;color:#666;
+}
+.footer-icons .dot{color:#ccc}
+
+/* Disclaimer */
+.disclaimer{
+  margin-top:32px;max-width:360px;text-align:center;
+  font-size:11px;line-height:1.65;color:#999;
+}
+</style>
+</head>
+<body>
+
+<main class="wrapper">
+
+  <div class="badge">For men who don't respond like they used to</div>
+
+  <!-- Doctor Badge -->
+  <div class="doctor-badge">
+    <img src="/esquizz/dr/dr-thompson.png" alt="Dr Michael Thompson" class="doctor-avatar" width="64" height="64">
+    <div style="text-align:center">
+      <p class="doctor-name">Dr Michael Thompson</p>
+      <p class="doctor-label">Certified protocol</p>
+    </div>
+  </div>
+
+  <h1>Find out in 60 seconds why your erections aren't hard anymore… and how to get them back</h1>
+
+  <p class="desc">
+    No Viagra, no expensive pills — just <strong>3 common ingredients</strong> you likely already have at home.
+  </p>
+
+  <p class="desc-sm">
+    Answer a short assessment and Dr&nbsp;Michael&nbsp;Thompson will calibrate your personal dose based on
+    <strong>your age</strong>, <strong>your weight</strong> and <strong>your profile</strong>.
+  </p>
+
+  <!-- Stars -->
+  <div class="stars-row" aria-label="5 out of 5 stars">
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="#d4a017"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="#d4a017"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="#d4a017"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="#d4a017"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="#d4a017"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+  </div>
+  <p class="social-proof">Over 12,000 men have started their protocol</p>
+
+  <a href="/quiz" id="ctaBtn" class="cta">Start my assessment →</a>
+
+  <div class="footer-icons">
+    <span>⏱ 2 minutes</span>
+    <span class="dot">·</span>
+    <span>🔒 100% private</span>
+    <span class="dot">·</span>
+    <span>✓ No card required</span>
+  </div>
+
+  <p class="disclaimer">
+    This is an educational wellness program. It is not intended to diagnose, treat, cure, or prevent any disease. Individual results vary.
+  </p>
+
+</main>
+
+<script>
+/* Mirror support: if served via cloaker proxy, route pages through ?pg= */
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var pg = params.get('pg');
+  if (pg === 'quiz') { window.location.replace('/quiz' + window.location.search); return; }
+  if (pg === 'offer') { window.location.replace('/offer' + window.location.search); return; }
+
+  /* Detect mirror: twrclid param or non-canonical host */
+  var CANONICAL = ['vireonmax.com','www.vireonmax.com','localhost'];
+  var isMirror = params.has('twrclid') || params.has('twr_test') || CANONICAL.indexOf(window.location.hostname) === -1;
+
+  if (isMirror) {
+    var cta = document.getElementById('ctaBtn');
+    if (cta) {
+      cta.addEventListener('click', function(e) {
+        e.preventDefault();
+        var url = new URL(window.location.href);
+        url.searchParams.set('pg', 'quiz');
+        window.location.assign(url.toString());
+      });
+    }
+  }
+})();
+</script>
+<script src="/js/tracking.js"></script>
+</body>
+</html>

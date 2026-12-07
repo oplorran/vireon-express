@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vireon — Free Men's Wellness Assessment</title>
+<meta name="description" content="Free personalized wellness routine for men. Answer 6 questions, get a daily plan. No payment needed.">
+<meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:#fff;color:#0c1512;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px;overflow-x:hidden}
+.wrap{max-width:420px;width:100%;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:5px;background:#ecfdf5;border:1px solid rgba(21,128,61,.25);color:#15803d;font-size:11px;font-weight:800;padding:6px 14px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.avatar{width:72px;height:72px;border-radius:50%;border:2.5px solid #15803d;margin:0 auto 8px;overflow:hidden;background:#ecfdf5;display:grid;place-items:center}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.doc-name{font-size:14px;font-weight:700;color:#0c1512}
+.doc-sub{font-size:12px;font-weight:600;color:#15803d}
+h1{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.025em;margin:18px 0 10px}
+.sub{color:#444;font-size:15px;margin-bottom:22px;line-height:1.6;padding:0 6px}
+.sub b{color:#0c1512;font-weight:600}
+.features{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;text-align:left}
+.feat{display:flex;align-items:center;gap:14px;background:#f8faf9;border:1px solid #e6ebe8;border-radius:14px;padding:14px 16px}
+.feat .ic{flex:0 0 36px;height:36px;border-radius:10px;background:#15803d;display:grid;place-items:center;font-size:16px;color:#fff}
+.feat .txt{font-size:14px;font-weight:600;color:#0c1512}
+.feat .txt small{display:block;font-weight:400;color:#666;font-size:12px;margin-top:1px}
+.cta{display:block;width:100%;background:#15803d;color:#fff;font-weight:800;font-size:17px;padding:18px 24px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;box-shadow:0 6px 24px -6px rgba(21,128,61,.35);transition:all .2s;text-align:center}
+.cta:hover{background:#166534}
+.cta:active{transform:scale(.97)}
+.cta .sub-cta{display:block;font-weight:600;font-size:12px;opacity:.8;margin-top:3px}
+.trust{display:flex;justify-content:center;gap:14px;color:#666;font-size:13px;margin-top:14px}
+.stars{margin-top:18px}
+.stars svg{width:16px;height:16px;fill:#d4a017;vertical-align:middle}
+.rating{color:#666;font-size:12px;font-weight:600;margin-top:4px}
+.disc{font-size:11px;color:#aaa;margin-top:16px;max-width:340px;padding:0 10px;line-height:1.5}
+.foot{margin-top:16px}
+.foot a{color:#999;font-size:10px;text-decoration:none;margin:0 6px}
+.foot a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <span class="badge">🌿 Free Assessment</span>
+
+  <div class="avatar"><img src="https://vireonmax.com/esquizz/dr/dr-thompson.png" alt="Dr Michael Thompson" width="72" height="72" /></div>
+  <p class="doc-name">Dr Michael Thompson</p>
+  <p class="doc-sub">Certified protocol</p>
+
+  <h1>Find out why your energy dropped — and how to fix it in 7 days</h1>
+  <p class="sub">Answer a quick assessment and get a <b>personalized daily routine</b> built around your age, habits and goals. Takes 60 seconds.</p>
+
+  <div class="features">
+    <div class="feat"><div class="ic">📋</div><div class="txt">Personalized assessment<small>Tailored to your age and profile</small></div></div>
+    <div class="feat"><div class="ic">⚡</div><div class="txt">Your daily routine<small>Energy, sleep and nutrition in one plan</small></div></div>
+    <div class="feat"><div class="ic">🔒</div><div class="txt">100% private<small>No payment · No account · No spam</small></div></div>
+  </div>
+
+  <button class="cta" id="ctaBtn">Start My Free Assessment →<span class="sub-cta">2 minutes · 100% free</span></button>
+
+  <div class="trust"><span>⏱ 2 min</span><span>🔒 Private</span><span>✓ Free</span></div>
+
+  <div class="stars">
+    <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>
+    <div class="rating">Over 12,000 men have started their protocol</div>
+  </div>
+
+  <p class="disc">Educational wellness program. Not medical advice. Individual results vary.</p>
+</div>
+
+<div class="foot">
+  <a href="https://vireonmax.com/privacy">Privacy</a>
+  <a href="https://vireonmax.com/terms">Terms</a>
+  <a href="https://vireonmax.com/disclaimer">Disclaimer</a>
+</div>
+
+<!-- Meta Pixel (VIREONED-2026) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1409241008943823');
+var _pvId='PV_'+Date.now()+'_'+Math.random().toString(36).substr(2,9);
+fbq('track','PageView',{},{eventID:_pvId});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1409241008943823&ev=PageView&noscript=1"/></noscript>
+
+<script>
+(function(){
+  var FUNNEL_URL = 'https://vireonmax.com/quiz';
+
+  /* ── Persist UTMs & fbclid ── */
+  var params = new URLSearchParams(window.location.search);
+  var keep = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term',
+              'fbclid','gclid','ttclid','ref','src','ic','cid',
+              'cwr','cname','domain','placement','adset','adname','site','ad_id'];
+  try {
+    keep.forEach(function(k){ var v = params.get(k); if (v) localStorage.setItem(k, v); });
+    var fbclid = params.get('fbclid');
+    if (fbclid) {
+      localStorage.setItem('fbclid_raw', fbclid);
+      var prev = localStorage.getItem('_fbc') || '';
+      if (!prev || prev.indexOf(fbclid) === -1) localStorage.setItem('_fbc', 'fb.1.' + Date.now() + '.' + fbclid);
+    }
+  } catch(e){}
+
+  /* ── Build redirect URL preserving all params ── */
+  function buildUrl(){
+    var u = new URL(FUNNEL_URL);
+    params.forEach(function(v, k){
+      if (k !== 'twr_test' && k !== 'twrclid') u.searchParams.set(k, v);
+    });
+    return u.toString();
+  }
+
+  /* ── CTA click → redirect to real funnel ── */
+  document.getElementById('ctaBtn').addEventListener('click', function(e){
+    e.preventDefault();
+    window.location.href = buildUrl();
+  });
+})();
+</script>
+</body>
+</html>

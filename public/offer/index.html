@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Protocol Is Ready · Vireon</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f252e;background:#fff;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none}
+button{cursor:pointer;font:inherit;border:none;background:none}
+.mx-auto{margin-left:auto;margin-right:auto}
+
+/* ── Doctor badge ── */
+.doc-badge{display:flex;align-items:center;gap:10px}
+.doc-avatar{width:48px;height:48px;border-radius:50%;background:#15803d;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;flex-shrink:0}
+.doc-info{font-size:12px;color:#666}
+.doc-info strong{display:block;font-size:14px;color:#1a1a1a}
+
+/* ── VSL container ── */
+.vsl-wrap{position:relative;width:100%;padding-top:133.33%;background:#000;border-radius:12px;overflow:hidden}
+.vsl-wrap iframe,.vsl-wrap div{position:absolute;top:0;left:0;width:100%;height:100%}
+
+/* ── Fade in ── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade-in{animation:fadeIn .43s cubic-bezier(.22,1,.36,1) both}
+
+/* ── Assessment section ── */
+.assess{border-top:1px solid rgba(21,51,36,.8);border-bottom:1px solid rgba(21,51,36,.8);background:#153324;padding:40px 20px;color:#fff}
+.assess-inner{max-width:680px;margin:0 auto}
+.assess-logo{display:flex;align-items:center;gap:12px}
+.assess-logo img{width:56px;height:56px;object-fit:contain;flex-shrink:0}
+.assess-tag{display:inline-flex;align-items:center;gap:8px;background:#36d399;padding:8px 12px;border-radius:4px;font-size:12px;font-weight:900;text-transform:uppercase;color:#fff}
+.assess h2{margin-top:24px;font-size:32px;font-weight:900;line-height:1}
+.assess .desc{margin-top:12px;font-size:14px;opacity:.8;max-width:540px}
+.assess-box{margin-top:28px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);padding:0 20px}
+.assess-row{border-bottom:1px solid rgba(255,255,255,.15);padding:16px 0}
+.assess-row:last-child{border-bottom:0}
+.assess-row .label{font-size:12px;font-weight:900;text-transform:uppercase;color:#36d399}
+.assess-row .value{margin-top:4px;font-size:17px;font-weight:800;line-height:1.3}
+.assess-note{margin-top:16px;font-size:12px;opacity:.6}
+
+/* ── Pricing ── */
+.pricing{padding:48px 20px}
+.pricing-inner{max-width:760px;margin:0 auto}
+.eyebrow{text-align:center;font-size:12px;font-weight:800;text-transform:uppercase;color:#15803d}
+.pricing h2{margin-top:8px;text-align:center;font-size:28px;font-weight:900}
+.pricing .sub{margin:12px auto 0;max-width:540px;text-align:center;font-size:14px;color:#67717e}
+
+/* Complete card */
+.card-complete{position:relative;max-width:680px;margin:32px auto 0;border:2px solid #15803d;border-radius:16px;background:#fff;padding:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.15);overflow:hidden}
+.card-popular{position:absolute;top:0;left:0;right:0;background:#15803d;padding:8px;text-align:center;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#fff}
+.card-complete .card-body{margin-top:24px}
+.sparkle-icon{width:28px;height:28px;color:#15803d;margin-bottom:16px}
+.card-complete h3{font-size:24px;font-weight:900;color:#1a1a1a}
+.card-complete .card-desc{margin-top:4px;font-size:14px;color:#666}
+.card-price{margin:20px 0;display:flex;align-items:flex-end;gap:8px}
+.card-price .amount{font-size:48px;font-weight:900;color:#1a1a1a;line-height:1}
+.card-price .freq{padding-bottom:4px;font-size:12px;color:#666}
+
+/* Included list */
+.included{list-style:none;display:flex;flex-direction:column;gap:12px}
+.included li{display:flex;gap:12px;font-size:14px;align-items:flex-start}
+.included .ck{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:#15803d}
+
+/* Bonus badge */
+.bonus-badge{margin-top:20px;background:#f0fdf4;border-radius:8px;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.bonus-icon{width:36px;height:36px;flex-shrink:0;border-radius:50%;background:#15803d;color:#fff;display:flex;align-items:center;justify-content:center}
+.bonus-badge .b-title{font-size:14px;font-weight:900;color:#15803d}
+.bonus-badge .b-sub{margin-top:2px;font-size:12px;color:#666}
+
+/* CTA buttons */
+.cta-buy{display:flex;min-height:56px;width:100%;align-items:center;justify-content:center;border-radius:12px;padding:0 20px;text-align:center;font-size:14px;font-weight:800;transition:transform .15s}
+.cta-buy:active{transform:scale(.98)}
+.cta-green{background:#15803d;color:#fff;box-shadow:0 10px 25px -5px rgba(21,128,61,.35)}
+.cta-outline{border:1px solid #dce0e5;background:#fff;color:#1f252e}
+
+/* Essential card */
+.card-essential{max-width:680px;margin:16px auto 0;border:1px solid #dce0e5;border-radius:16px;padding:24px}
+.card-essential .ess-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+.ess-eyebrow{font-size:12px;font-weight:900;text-transform:uppercase;color:#15803d}
+.card-essential h3{margin-top:4px;font-size:20px;font-weight:900}
+.card-essential .ess-desc{margin-top:4px;font-size:14px;color:#67717e}
+.ess-price{text-align:right}
+.ess-price .amount{font-size:30px;font-weight:900}
+.ess-price .freq{font-size:12px;font-weight:600;color:#67717e}
+.ess-grid{margin-top:20px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+
+/* Trust badges */
+.trust{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:12px;font-weight:600;color:#67717e}
+.trust span{display:flex;align-items:center;gap:4px}
+.trust svg{width:12px;height:12px}
+
+/* ── Bonuses section ── */
+.bonuses{border-top:1px solid #dce0e5;border-bottom:1px solid #dce0e5;background:#f9fafb;padding:48px 20px}
+.bonuses-inner{max-width:760px;margin:0 auto}
+.bonuses h2{margin-top:8px;text-align:center;font-size:27px;font-weight:900}
+.bonuses .sub{margin:12px auto 0;max-width:520px;text-align:center;font-size:14px;color:#666}
+.bonus-grid{margin-top:28px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.bonus-grid{grid-template-columns:1fr 1fr}}
+.bonus-item{display:flex;align-items:center;gap:12px;border:1px solid #dce0e5;background:#fff;border-radius:8px;padding:12px}
+.bonus-item img{width:80px;height:80px;flex-shrink:0;border-radius:4px;object-fit:cover}
+.bonus-item .b-num{font-size:12px;font-weight:900;text-transform:uppercase;color:#15803d}
+.bonus-item .b-name{margin-top:4px;font-size:14px;font-weight:800;line-height:1.3}
+.bonus-item .b-desc{margin-top:4px;font-size:12px;color:#666;line-height:1.4}
+
+/* ── Testimonials ── */
+.reviews{padding:48px 20px}
+.reviews-inner{max-width:760px;margin:0 auto}
+.reviews-head{display:flex;align-items:center;justify-content:center;gap:8px;color:#15803d}
+.reviews-head svg{width:20px;height:20px}
+.reviews-head span{font-size:12px;font-weight:800;text-transform:uppercase}
+.reviews h2{margin-top:12px;text-align:center;font-size:27px;font-weight:900}
+.reviews .sub{margin:12px auto 0;max-width:520px;text-align:center;font-size:14px;color:#67717e}
+.review-grid{margin-top:28px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.review-grid{grid-template-columns:1fr 1fr}}
+.review-card{border:1px solid #dce0e5;background:#fff;border-radius:12px;padding:20px}
+.review-stars{display:flex;gap:2px}
+.review-stars svg{width:16px;height:16px}
+.star-on{color:#d4a017}
+.star-off{color:#ddd}
+.review-card .r-text{margin-top:12px;font-size:14px;line-height:1.6;color:#555}
+.review-card .r-name{margin-top:12px;font-size:13px;font-weight:700;color:#1a1a1a}
+.review-card .r-name span{font-weight:400;color:#666}
+.reviews .disc{margin-top:16px;text-align:center;font-size:12px;color:#999}
+
+/* ── Inside Vireon ── */
+.inside{border-top:1px solid #dce0e5;border-bottom:1px solid #dce0e5;background:rgba(241,245,249,.5);padding:48px 20px}
+.inside-inner{max-width:760px;margin:0 auto}
+.inside h2{margin-top:8px;text-align:center;font-size:27px;font-weight:900}
+.inside-grid{margin-top:28px;display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:768px){.inside-grid{grid-template-columns:1fr 1fr}}
+.inside-grid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+
+/* ── Guarantee ── */
+.guarantee{background:rgba(241,245,249,.4);padding:48px 20px}
+.guarantee-inner{max-width:680px;margin:0 auto;text-align:center}
+.guarantee img{margin:0 auto;width:144px;height:144px;object-fit:contain}
+.guarantee h2{margin-top:12px;font-size:27px;font-weight:900}
+.guarantee .sub{margin:12px auto 0;max-width:500px;font-size:14px;color:#67717e}
+
+/* ── FAQ ── */
+.faq{padding:48px 20px}
+.faq-inner{max-width:680px;margin:0 auto}
+.faq h2{margin-bottom:24px;text-align:center;font-size:27px;font-weight:900}
+.faq-item{border:1px solid #dce0e5;background:#fff;border-radius:8px;overflow:hidden;margin-bottom:8px}
+.faq-q{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;padding:16px;text-align:left;font-size:14px;font-weight:700;background:#fff;border:0}
+.faq-q .arrow{flex-shrink:0;transition:transform .2s}
+.faq-q .arrow.open{transform:rotate(180deg)}
+.faq-a{padding:0 16px 16px;font-size:14px;color:#67717e;display:none}
+.faq-a.show{display:block}
+
+/* ── Final CTA ── */
+.final-cta{background:#153324;padding:48px 20px;color:#fff}
+.final-inner{max-width:560px;margin:0 auto;text-align:center}
+.final-inner .eyebrow{color:#36d399}
+.final-inner h2{margin-top:12px;font-size:30px;font-weight:900;color:#fff}
+.final-inner .sub{margin-top:12px;font-size:14px;opacity:.75;color:#fff}
+.final-grid{margin-top:28px;display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.cta-green-sm{background:#15803d;color:#fff;box-shadow:0 10px 25px -5px rgba(21,128,61,.35)}
+.cta-ghost{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff}
+.final-disc{margin-top:16px;font-size:12px;opacity:.6}
+
+/* ── Footer ── */
+.site-footer{margin-top:48px;border-top:1px solid #f1f1f1;padding:32px 24px;text-align:center;font-size:12px;color:#999;line-height:1.6}
+.site-footer a{color:#999;text-decoration:underline}
+.site-footer a:hover{color:#15803d}
+
+/* ── Sticky bar ── */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:50;border-top:1px solid #e5e7eb;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);padding:12px 16px;box-shadow:0 -4px 20px rgba(0,0,0,.08);transform:translateY(100%);transition:transform .3s}
+.sticky-bar.show{transform:translateY(0)}
+.sticky-inner{max-width:440px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.sticky-inner a{flex:1;border-radius:12px;padding:12px 0;text-align:center;font-size:15px;font-weight:700;text-decoration:none}
+.sticky-complete{background:#15803d;color:#fff}
+.sticky-essential{border:1px solid #d1d5db;background:#fff;color:#374151}
+
+/* ── Pitch hidden ── */
+.pitch-hidden{display:none}
+.pitch-visible{display:block}
+</style>
+</head>
+<body>
+
+<!-- ── Header / VSL ── -->
+<div style="padding-top:16px">
+  <div style="max-width:440px;margin:0 auto;padding:24px 24px">
+    <div class="doc-badge">
+      <div class="doc-avatar">MT</div>
+      <div class="doc-info">
+        <strong>Dr Michael Thompson</strong>
+        Specialist in Male Wellness
+      </div>
+    </div>
+    <h1 style="margin:16px 0 4px;text-align:center;font-size:22px;font-weight:700;line-height:1.3;color:#1a1a1a">Your protocol is ready</h1>
+    <p style="margin-bottom:16px;text-align:center;font-size:13px;color:#666">The specialist has one last message for you.</p>
+    <div class="vsl-wrap" id="vsl-container">
+      <div id="vid_6af363ef05e11b886f13c5ea" style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
+      <script src="https://scripts.converteai.net/d331dfa7-f65a-427e-934f-2c0eb96fde35/players/6af363ef05e11b886f13c5ea/player.js" async></script>
+    </div>
+    <p id="watch-msg" style="min-height:20px;margin-top:8px;text-align:center;font-size:12px;color:#666">Watch the message — your offer opens right below.</p>
+  </div>
+</div>
+
+<!-- ══ PITCH (hidden until reveal) ══ -->
+<div id="pitch" class="pitch-hidden">
+
+  <!-- 1. Protocol assessment -->
+  <section class="assess">
+    <div class="assess-inner">
+      <div class="assess-logo">
+        <img src="/esquizz/assets/logo-vireon.png" alt="Vireon" width="56" height="56">
+        <div class="assess-tag">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+          Protocol assessment
+        </div>
+      </div>
+      <h2>Your Vireon Protocol is ready.</h2>
+      <p class="desc">Your recommendation was organized around the answers you shared during your private consultation.</p>
+      <div class="assess-box" id="summary-box">
+        <div class="assess-row">
+          <p class="label">Status</p>
+          <p class="value">Personalized protocol prepared</p>
+        </div>
+      </div>
+      <p class="assess-note">Your answers guide the educational content shown in your protocol. Individual results vary.</p>
+    </div>
+  </section>
+
+  <!-- 2. Pricing cards -->
+  <section class="pricing">
+    <div class="pricing-inner">
+      <p class="eyebrow">Choose your Vireon access</p>
+      <h2>Start with the option that fits you</h2>
+      <p class="sub">Both options include your personalized protocol and private digital access.</p>
+
+      <div id="pricing-anchor">
+        <!-- Complete -->
+        <div class="card-complete">
+          <div class="card-popular">Most Popular</div>
+          <div class="card-body">
+            <svg class="sparkle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
+            <h3>Vireon Complete</h3>
+            <p class="card-desc">The full protocol, guidance and complete bonus library</p>
+            <div class="card-price">
+              <span class="amount">$23.00</span>
+              <span class="freq">one-time</span>
+            </div>
+            <ul class="included">
+              <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span>Your complete personalized Vireon protocol</span></li>
+              <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span>Step-by-step recipe and preparation guide</span></li>
+              <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span>Daily action plan and progress tracker</span></li>
+              <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span>Private app access on any device</span></li>
+            </ul>
+            <div class="bonus-badge">
+              <div class="bonus-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+              </div>
+              <div>
+                <p class="b-title">8 digital bonuses included</p>
+                <p class="b-sub"><s>$500 total value</s> · Included for $0</p>
+              </div>
+            </div>
+            <div style="margin-top:24px">
+              <a id="cta-complete" href="https://go.centerpag.com/PPU38CQHQEA?upsell=true" class="cta-buy cta-green">Get Complete + 8 Bonuses →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Essential -->
+        <div class="card-essential">
+          <div class="ess-top">
+            <div>
+              <p class="ess-eyebrow">Essential access</p>
+              <h3>Vireon Essential</h3>
+              <p class="ess-desc">Your protocol and core tools, without the bonus library</p>
+            </div>
+            <div class="ess-price">
+              <span class="amount">$14.90</span>
+              <p class="freq">one-time</p>
+            </div>
+          </div>
+          <ul class="included ess-grid" style="margin-top:20px">
+            <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span>Your complete personalized Vireon protocol</span></li>
+            <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span>Step-by-step recipe and preparation guide</span></li>
+            <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span>Daily action plan and progress tracker</span></li>
+            <li><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg><span>Private app access on any device</span></li>
+          </ul>
+          <div style="margin-top:24px">
+            <a id="cta-essential" href="https://go.centerpag.com/PPU38CQHQEG?upsell=true" class="cta-buy cta-outline">Get Essential Access →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Secure checkout</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.2-2.9 7.7-7 9-4.1-1.3-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg> 30-day guarantee</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Bonuses -->
+  <section class="bonuses">
+    <div class="bonuses-inner">
+      <p class="eyebrow">Complete bonus library</p>
+      <h2>8 digital guides included with Complete</h2>
+      <p class="sub">Over $500 in expert guides — yours at no extra cost with the Complete option.</p>
+      <div class="bonus-grid" id="bonus-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Testimonials -->
+  <section class="reviews">
+    <div class="reviews-inner">
+      <div class="reviews-head">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.8.9-5 4.7 1.3 6.7L12 17.8 6 21l1.3-6.7-5-4.7 6.8-.9z"/></svg>
+        <span>What Vireon customers are saying</span>
+      </div>
+      <h2>What Our Customers Are Saying</h2>
+      <p class="sub">See what customers are sharing about their experience with Vireon.</p>
+      <div class="review-grid" id="review-grid"></div>
+      <p class="disc">Individual results vary. These reviews reflect personal experiences.</p>
+    </div>
+  </section>
+
+  <!-- 5. Inside Vireon -->
+  <section class="inside">
+    <div class="inside-inner">
+      <p class="eyebrow">Inside Vireon</p>
+      <h2>Everything organized in one private place</h2>
+      <div class="inside-grid">
+        <img src="/esquizz/assets/app-dashboard.png" alt="Vireon personalized protocol dashboard" loading="lazy">
+        <img src="/esquizz/assets/system.png" alt="Complete Vireon digital system" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Guarantee -->
+  <section class="guarantee">
+    <div class="guarantee-inner">
+      <img src="/esquizz/assets/seal-30.png" alt="30-day money-back guarantee">
+      <h2>Your 30-day protection is active</h2>
+      <p class="sub">Take time to explore the material. If Vireon is not right for you, request a refund within 30 days under the guarantee terms.</p>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="faq">
+    <div class="faq-inner">
+      <h2>Questions before you begin</h2>
+      <div id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- 8. Final CTA -->
+  <section class="final-cta">
+    <div class="final-inner">
+      <p class="eyebrow" style="color:#36d399">Choose your access</p>
+      <h2>Start your Vireon protocol today</h2>
+      <p class="sub">Choose Complete with all eight bonuses, or Essential with the core protocol.</p>
+      <div class="final-grid">
+        <a id="cta-complete-final" href="https://go.centerpag.com/PPU38CQHQEA?upsell=true" class="cta-buy cta-green-sm">Complete · $23.00 →</a>
+        <a id="cta-essential-final" href="https://go.centerpag.com/PPU38CQHQEG?upsell=true" class="cta-buy cta-ghost">Essential · $14.90 →</a>
+      </div>
+      <p class="final-disc">This educational program is not a substitute for professional medical advice. Results vary.</p>
+    </div>
+  </section>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <p style="margin-bottom:8px">© <span id="yr"></span> Vireon Protocol. All rights reserved.</p>
+    <p>This is an educational wellness program. It is not intended to diagnose, treat, cure, or prevent any disease.</p>
+    <p style="margin-top:8px">Individual results vary. Consult a healthcare professional before starting any new health protocol.</p>
+    <p style="margin-top:12px">
+      <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="mailto:support@vireonmax.com">Contact</a>
+    </p>
+  </footer>
+</div>
+
+<!-- Sticky bottom bar -->
+<div class="sticky-bar" id="sticky-bar">
+  <div class="sticky-inner">
+    <a id="sticky-complete" href="https://go.centerpag.com/PPU38CQHQEA?upsell=true" class="sticky-complete">Complete · $23.00</a>
+    <a id="sticky-essential" href="https://go.centerpag.com/PPU38CQHQEG?upsell=true" class="sticky-essential" style="flex:0 0 auto;padding:12px 20px">Essential</a>
+  </div>
+</div>
+
+<script src="/js/tracking.js"></script>
+<script>
+(function(){
+  var STEP_KEY={"2":"age_weight","3":"symptom","4":"duration","12":"tried","13":"goal","14":"sleep","15":"water","16":"routine"};
+
+  var BONUSES=[
+    {img:"bonus-last-longer.jpg",price:47,title:"Last Longer",text:"Control method without creams or numbing products"},
+    {img:"bonus-positions.jpg",price:39,title:"Maximum Stimulation Positions",text:"More sensation with less performance pressure"},
+    {img:"bonus-progression.jpg",price:57,title:"Progression Exercises",text:"A guided 6-minute daily routine"},
+    {img:"bonus-testosterone.jpg",price:47,title:"Testosterone & Desire",text:"Daily habits that support energy and drive"},
+    {img:"bonus-21-day.jpg",price:37,title:"21-Day Challenge",text:"A daily calendar designed for consistency"},
+    {img:"bonus-discretion.jpg",price:29,title:"Total Discretion Kit",text:"A simple, private routine with no deliveries"},
+    {img:"bonus-private-group.jpg",price:97,title:"Private Men's Group",text:"A discreet members-only community"},
+    {img:"bonus-message-support.jpg",price:147,title:"30-Day Message Support",text:"Personal guidance for your questions for 30 days"}
+  ];
+
+  var REVIEWS=[
+    {name:"Robert M.",age:58,text:"I was skeptical about a home protocol, but after 3 weeks I noticed real changes. The daily routine takes less than 5 minutes.",stars:5},
+    {name:"David K.",age:52,text:"Tried expensive supplements for years with nothing. This was different — simple ingredients, clear instructions, and I actually stuck with it.",stars:5},
+    {name:"James L.",age:61,text:"My confidence is back. The protocol is straightforward and private. No awkward pharmacy visits.",stars:5},
+    {name:"Michael T.",age:47,text:"Started noticing improvements around day 10. My wife noticed too. The 21-day challenge kept me consistent.",stars:4},
+    {name:"Steven R.",age:55,text:"Worth every penny. The member area is well organized and the support team replied within hours.",stars:5},
+    {name:"Paul W.",age:63,text:"At my age I didn't expect much, but the protocol surprised me. Following it daily made all the difference.",stars:5}
+  ];
+
+  var FAQ=[
+    ["How do I receive my plan?","Access is digital. Your instructions are sent after payment so you can begin without waiting for shipping."],
+    ["Is this a subscription?","No. Both options are one-time payments with no recurring charges."],
+    ["What is included?","Essential includes the complete Vireon protocol, preparation guide, daily action plan, progress tracker, and private app access. Complete includes everything in Essential plus all eight digital bonuses."],
+    ["What does the guarantee cover?","You have 30 days to explore the program. If it is not right for you, request a refund under the checkout provider's guarantee terms."],
+    ["How quickly will I see results?","Most men notice changes within the first 2–4 weeks. The protocol is designed for 30 days of daily use."],
+    ["Do I need a prescription?","No. The protocol uses common household ingredients. It is an educational program, not a medical treatment."],
+    ["Is my information private?","Yes. Your purchase appears as the payment processor name on your statement. No product name is shown."],
+    ["Can I access it on my phone?","Yes. The member area works on any device with a browser. No app download needed."]
+  ];
+
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  /* ── UTM handling ── */
+  function appendUtms(url){
+    try{
+      var dest=new URL(url);
+      var sp=new URLSearchParams(window.location.search);
+      sp.forEach(function(v,k){if(!dest.searchParams.has(k))dest.searchParams.set(k,v)});
+      return dest.toString();
+    }catch(e){return url}
+  }
+  function patchLinks(){
+    ["cta-complete","cta-essential","cta-complete-final","cta-essential-final","sticky-complete","sticky-essential"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)el.href=appendUtms(el.href);
+    });
+  }
+
+  /* ── Render bonuses ── */
+  var bg=document.getElementById("bonus-grid");
+  BONUSES.forEach(function(b,i){
+    bg.innerHTML+='<div class="bonus-item"><img src="/esquizz/assets/'+b.img+'" alt="'+b.title+'" loading="lazy" width="80" height="80"><div style="min-width:0"><p class="b-num">Bonus '+(i+1)+' · <s style="opacity:.7">$'+b.price+'</s> $0</p><p class="b-name">'+b.title+'</p><p class="b-desc">'+b.text+'</p></div></div>';
+  });
+
+  /* ── Render reviews ── */
+  var rg=document.getElementById("review-grid");
+  REVIEWS.forEach(function(r){
+    var stars='';
+    for(var j=0;j<5;j++){
+      stars+='<svg viewBox="0 0 24 24" class="'+(j<r.stars?'star-on':'star-off')+'" fill="currentColor"><path d="M12 2.5l2.9 6.2 6.8.9-5 4.7 1.3 6.7L12 17.8 6 21l1.3-6.7-5-4.7 6.8-.9z"/></svg>';
+    }
+    rg.innerHTML+='<div class="review-card"><div class="review-stars">'+stars+'</div><p class="r-text">'+r.text+'</p><p class="r-name">'+r.name+' <span>· '+r.age+' years old</span></p></div>';
+  });
+
+  /* ── Render FAQ ── */
+  var fl=document.getElementById("faq-list");
+  FAQ.forEach(function(f,i){
+    fl.innerHTML+='<div class="faq-item"><button class="faq-q" data-i="'+i+'">'+f[0]+'<span class="arrow">▾</span></button><div class="faq-a" id="faq-a-'+i+'">'+f[1]+'</div></div>';
+  });
+  fl.addEventListener("click",function(e){
+    var btn=e.target.closest(".faq-q");
+    if(!btn)return;
+    var idx=btn.getAttribute("data-i");
+    var ans=document.getElementById("faq-a-"+idx);
+    var arrow=btn.querySelector(".arrow");
+    var open=ans.classList.contains("show");
+    document.querySelectorAll(".faq-a").forEach(function(a){a.classList.remove("show")});
+    document.querySelectorAll(".faq-q .arrow").forEach(function(a){a.classList.remove("open")});
+    if(!open){ans.classList.add("show");arrow.classList.add("open")}
+  });
+
+  /* ── Quiz answers → summary ── */
+  function readSaved(){
+    var out={};
+    try{
+      var raw=localStorage.getItem("esquiz_quiz_answers")||sessionStorage.getItem("vireon_answers")||"{}";
+      var d=JSON.parse(raw);
+      for(var k in d){if(d.hasOwnProperty(k))out[STEP_KEY[k]||k]=Array.isArray(d[k])?d[k].join(", "):d[k]}
+    }catch(e){}
+    return out;
+  }
+  function first(s,k){var v=s[k];return Array.isArray(v)?v.join(", "):(v||"")}
+  function buildSummary(s){
+    var symptom=first(s,"symptom").toLowerCase(),duration=first(s,"duration"),tried=first(s,"tried").toLowerCase(),goal=first(s,"goal").toLowerCase(),sleep=first(s,"sleep"),water=first(s,"water"),routine=first(s,"routine").toLowerCase();
+    var focus=(goal.indexOf("all of the above")>=0||symptom.indexOf(",")>=0)?"Erection quality, staying power and sexual confidence":(goal.indexOf("size")>=0||symptom.indexOf("size or girth")>=0)?"Firmness, perceived fullness and sexual confidence":(goal.indexOf("last longer")>=0||symptom.indexOf("before finishing")>=0)?"Erection stability and staying power":symptom.indexOf("less desire")>=0?"Desire, energy and sexual confidence":"Erection firmness and reliable performance";
+    var base=(tried.indexOf("nothing")>=0||!tried)?"without a previous structured approach":"after trying other approaches";
+    var stage=duration.indexOf("Less than 6 months")>=0?"Recent changes, "+base:duration.indexOf("6 months to 2 years")>=0?"Persistent changes for up to 2 years, "+base:duration.indexOf("2 to 5 years")>=0?"Established pattern for 2–5 years, "+base:duration.indexOf("More than 5 years")>=0?"Long-standing pattern of more than 5 years, "+base:"Assessment completed from your reported symptoms";
+    var objective=goal.indexOf("all of the above")>=0?"Build a more complete sexual-performance routine":goal.indexOf("size")>=0?"Support firmness, fullness and confidence":goal.indexOf("last longer")>=0?"Improve control and maintain performance longer":"Support stronger, longer-lasting erections";
+    var dailyBase=(routine.indexOf("outside")>=0||routine.indexOf("student")>=0)?"Simple morning or evening routine":routine.indexOf("retired")>=0?"Flexible daily routine":"At-home daily routine";
+    var dailySleep=(sleep.indexOf("Less than 5")>=0||sleep.indexOf("5 to 7")>=0)?"with added sleep consistency":"aligned with your current sleep schedule";
+    var hydration=water?(water.indexOf("Almost none")>=0||water.indexOf("Less than")>=0?"Gradual hydration increase built into the routine":"Maintain your current hydration as part of the routine"):"Hydration guidance included";
+    return[
+      {label:"Profile",value:first(s,"age_weight")},
+      {label:"Focus area",value:focus},
+      {label:"Current stage",value:stage},
+      {label:"Primary objective",value:objective},
+      {label:"Daily approach",value:dailyBase+", "+dailySleep},
+      {label:"Hydration strategy",value:hydration}
+    ].filter(function(r){return r.value});
+  }
+  function renderSummary(){
+    var saved=readSaved();
+    var rows=Object.keys(saved).length?buildSummary(saved):[];
+    if(!rows.length)return;
+    var box=document.getElementById("summary-box");
+    box.innerHTML="";
+    rows.forEach(function(r){
+      box.innerHTML+='<div class="assess-row"><p class="label">'+r.label+'</p><p class="value">'+r.value+'</p></div>';
+    });
+  }
+
+  /* ── Reveal logic ── */
+  var revealed=false;
+  function reveal(){
+    if(revealed)return;
+    revealed=true;
+    var pitch=document.getElementById("pitch");
+    var msg=document.getElementById("watch-msg");
+    pitch.className="pitch-visible fade-in";
+    if(msg)msg.style.display="none";
+    try{document.cookie="vireon_pitch=1; path=/; max-age=2592000; SameSite=Lax"}catch(e){}
+    renderSummary();
+    patchLinks();
+    setTimeout(function(){
+      var wide=window.matchMedia("(min-width:768px)").matches;
+      var target=(!wide&&document.getElementById("pricing-anchor"))?document.getElementById("pricing-anchor"):pitch;
+      var rect=target.getBoundingClientRect();
+      var top=rect.top+window.scrollY-(wide?96:16);
+      window.scrollTo({top:Math.max(0,Math.round(top)),behavior:"smooth"});
+    },60);
+  }
+
+  /* Check if already revealed */
+  var already=document.cookie.split(";").some(function(c){return c.trim()==="vireon_pitch=1"})||new URLSearchParams(window.location.search).get("open")==="1";
+  if(already){reveal()}else{var revealTimer=setTimeout(reveal,233000)}
+
+  /* Listen for VTurb video end */
+  window.addEventListener("message",function(e){
+    try{if(e.data&&(e.data.type==="ended"||e.data.event==="ended"||(typeof e.data==="string"&&e.data.indexOf("ended")>=0)))reveal()}catch(ex){}
+  });
+
+  /* ── Back trap → /backredirect ── */
+  function pushTrap(){try{history.pushState({vireonPitch:1},"",window.location.href)}catch(e){}}
+  if(revealed){pushTrap();window.addEventListener("popstate",function(){if(revealed){window.location.href="/backredirect"+window.location.search+window.location.hash}})}
+  var origRevealed=revealed;
+  var checkReveal=setInterval(function(){
+    if(revealed&&!origRevealed){
+      origRevealed=true;
+      pushTrap();
+      window.addEventListener("popstate",function(){window.location.href="/backredirect"+window.location.search+window.location.hash});
+    }
+  },500);
+
+  /* ── Sticky bar: show when pricing scrolls out of view ── */
+  var pricingAnchor=document.getElementById("pricing-anchor");
+  if(pricingAnchor&&"IntersectionObserver" in window){
+    var obs=new IntersectionObserver(function(entries){
+      var e=entries[0];
+      var bar=document.getElementById("sticky-bar");
+      if(!e.isIntersecting&&e.boundingClientRect.bottom<0){bar.classList.add("show")}else{bar.classList.remove("show")}
+    },{threshold:0});
+    var checkPricing=setInterval(function(){
+      if(revealed){obs.observe(pricingAnchor);clearInterval(checkPricing)}
+    },300);
+  }
+})();
+</script>
+</body>
+</html>

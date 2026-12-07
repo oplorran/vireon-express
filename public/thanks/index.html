@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thank You · Vireon Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button{cursor:pointer;font:inherit;border:none;background:none}
+a{text-decoration:none}
+
+@keyframes tyFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.ty{--brand:#15803d;--brand-soft:#dcfce7;min-height:100dvh;background:linear-gradient(180deg,#f8faf9,#f0f4f2);color:#1a1a1a;padding:32px 0}
+.ty-wrap{width:100%;max-width:560px;margin:0 auto;padding:0 16px}
+.ty-card{border:1px solid rgba(21,128,61,.15);background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.06);border-radius:22px}
+.ty-card-pad{margin-top:16px;padding:20px}
+
+/* Hero */
+.ty-hero{border-radius:24px;padding:28px;text-align:center;background:#15803d;color:#fff;animation:tyFade 480ms cubic-bezier(.22,1,.36,1) both}
+.ty-check{width:64px;height:64px;margin:0 auto 16px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:#15803d}
+.ty-check svg{width:32px;height:32px}
+.ty-badge{color:#15803d;font-size:10px;font-weight:900;letter-spacing:.28em;text-transform:uppercase}
+.ty-hero h1{margin:8px 0 0;font-size:26px;line-height:1.05;font-weight:900;text-transform:uppercase}
+.ty-sub{margin:12px 0 0;color:#e0e0e0;font-size:14px;font-weight:600;line-height:1.35}
+.ty-access{display:block;margin-top:18px;border-radius:16px;padding:16px 20px;text-align:center;font-size:15px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;background:#fff;color:#15803d}
+
+/* Steps */
+.ty-step{display:flex;gap:12px}
+.ty-step+.ty-step{margin-top:12px}
+.ty-num{width:28px;height:28px;flex:0 0 28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:#15803d;color:#fff}
+.ty-card h2{margin:0;font-size:13px;line-height:1.2;font-weight:900;text-transform:uppercase}
+.ty-step p{margin:2px 0 0;color:#5a5a5a;font-size:12px;line-height:1.35}
+
+/* Gold line card */
+.ty-gold-line{border-left:4px solid #15803d}
+.ty-body{margin-top:8px;color:#4a4a4a;font-size:12.5px;line-height:1.4}
+.ty-card ul{list-style:none;margin:12px 0 0;padding:0}
+.ty-card li{display:flex;gap:8px;margin-top:8px;color:#3a3a3a;font-size:12px;line-height:1.35}
+.ty-mark{color:#15803d}
+
+/* FAQ */
+.ty-faq button{width:100%;border:1px solid #e4dac0;background:#fcfaf4;border-radius:12px;padding:12px;text-align:left;font:inherit;cursor:pointer}
+.ty-faq button+button{margin-top:8px}
+.ty-q{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:900;line-height:1.2}
+.ty-q span:first-child{flex:1}
+.ty-answer{margin:8px 0 0;color:#5a5a5a;font-size:12px;line-height:1.35;display:none}
+.ty-answer.show{display:block}
+
+/* Footer */
+.ty-foot{margin:20px 0 24px;text-align:center;color:#9a8a5f;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main class="ty">
+  <div class="ty-wrap">
+
+    <!-- Hero -->
+    <section class="ty-hero">
+      <div class="ty-check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7"/></svg>
+      </div>
+      <p class="ty-badge" style="color:rgba(255,255,255,.8)">Purchase confirmed</p>
+      <h1>Thank you for your purchase!</h1>
+      <p class="ty-sub">Your access has been released. Check your email right now to get into the program.</p>
+      <a class="ty-access" href="/login">Access now</a>
+    </section>
+
+    <!-- Steps -->
+    <section class="ty-card ty-card-pad">
+      <div class="ty-step">
+        <span class="ty-num">1</span>
+        <div><h2>Check your email</h2><p>We sent your access to the email used at checkout. It arrives within minutes.</p></div>
+      </div>
+      <div class="ty-step">
+        <span class="ty-num">2</span>
+        <div><h2>Check Spam / Promotions</h2><p>If you don't see it, search for "Vireon Protocol" and move it to your inbox.</p></div>
+      </div>
+      <div class="ty-step">
+        <span class="ty-num">3</span>
+        <div><h2>Save your access</h2><p>Add our email to your contacts so you receive every update.</p></div>
+      </div>
+    </section>
+
+    <!-- Multiple charges -->
+    <section class="ty-card ty-card-pad ty-gold-line">
+      <h2>Did you see more than one charge on your card?</h2>
+      <p class="ty-body">That is completely normal and not an error. Besides the main product, you accepted one or more complementary exclusive contents during checkout. Each one appears as a separate charge on your statement.</p>
+      <ul>
+        <li><span class="ty-mark">✔</span><span>Each charge matches an additional material already included in your access.</span></li>
+        <li><span class="ty-mark">✔</span><span>Charges may show the payment processor's name instead of the product name.</span></li>
+        <li><span class="ty-mark">✔</span><span>Nothing was charged without your confirmation on the checkout page.</span></li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="ty-card ty-card-pad">
+      <h2>Frequently asked questions</h2>
+      <div style="margin-top:12px" class="ty-faq" id="faq-list">
+        <button type="button" data-i="0">
+          <div class="ty-q"><span>I didn't get the email?</span><span class="ty-mark">+</span></div>
+          <p class="ty-answer" id="ty-a-0">Check Spam and Promotions. If it hasn't arrived in 30 minutes, reply to this page's support link and we'll resend immediately.</p>
+        </button>
+        <button type="button" data-i="1">
+          <div class="ty-q"><span>Is this a subscription?</span><span class="ty-mark">+</span></div>
+          <p class="ty-answer" id="ty-a-1">No. It's a one-time payment. There are no recurring charges.</p>
+        </button>
+        <button type="button" data-i="2">
+          <div class="ty-q"><span>How do I request a refund?</span><span class="ty-mark">+</span></div>
+          <p class="ty-answer" id="ty-a-2">Email us at support@vireonmax.com within 30 days and we process it, no questions asked.</p>
+        </button>
+      </div>
+    </section>
+
+    <p class="ty-foot">Need help? support@vireonmax.com · We reply within 24 hours</p>
+  </div>
+</main>
+
+<script src="/js/tracking.js"></script>
+<script>
+(function(){
+  var openIdx=-1;
+  document.getElementById("faq-list").addEventListener("click",function(e){
+    var btn=e.target.closest("button");
+    if(!btn)return;
+    var idx=parseInt(btn.getAttribute("data-i"),10);
+    document.querySelectorAll(".ty-answer").forEach(function(a){a.classList.remove("show")});
+    document.querySelectorAll(".ty-faq .ty-mark").forEach(function(m){m.textContent="+"});
+    if(idx===openIdx){openIdx=-1;return}
+    openIdx=idx;
+    var ans=document.getElementById("ty-a-"+idx);
+    ans.classList.add("show");
+    btn.querySelector(".ty-mark").textContent="−";
+  });
+})();
+</script>
+</body>
+</html>

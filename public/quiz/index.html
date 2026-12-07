@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vireon — Personal Assessment</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:#fff;color:#1a1a1a;min-height:100dvh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input{font-family:inherit}
+img{display:block;max-width:100%}
+
+/* ── Layout ── */
+.shell{max-width:440px;margin:0 auto;padding:24px 24px;display:flex;flex-direction:column;align-items:center}
+
+/* ── Fixed header ── */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:50;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hdr-inner{max-width:440px;margin:0 auto;padding:8px 16px 4px}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.hdr-left{display:flex;align-items:center;gap:8px}
+.hdr-avatar{width:40px;height:40px;border-radius:50%;border:2px solid #15803d;object-fit:cover}
+.hdr-name{font-size:14px;font-weight:600;color:#1a1a1a;letter-spacing:-.02em;display:flex;align-items:center;gap:4px}
+.hdr-phase{font-size:12px;color:#666}
+.hdr-section{font-size:12px;color:#666}
+.bar-track{height:4px;border-radius:9999px;background:#e5e7eb;margin:0 16px 8px}
+.bar-fill{height:100%;border-radius:9999px;background:#15803d;transition:width .5s}
+
+/* ── Back button ── */
+.back-btn{
+  display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;background:#f5f5f5;flex-shrink:0;
+}
+.back-btn svg{width:16px;height:16px}
+
+/* ── Step title ── */
+.step-title{text-align:center;font-size:24px;font-weight:700;line-height:1.2;color:#1a1a1a;margin-bottom:4px}
+.step-help{text-align:center;font-size:13px;line-height:1.6;color:#666;margin-bottom:12px}
+.step-multi-hint{text-align:center;font-size:12px;font-weight:500;color:#15803d;margin-bottom:12px}
+
+/* ── Option buttons ── */
+.opt-list{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:12px}
+.opt-btn{
+  display:flex;align-items:center;gap:12px;
+  border:1px solid #e0e0e0;border-radius:12px;padding:16px 20px;
+  text-align:left;transition:all .2s;width:100%;font-size:15px;font-weight:500;color:#1a1a1a;
+}
+.opt-btn:active{transform:scale(.97)}
+.opt-btn.active{border:2px solid #15803d;background:#f0faf5;box-shadow:0 0 0 3px rgba(21,128,61,.12)}
+.opt-check{
+  width:20px;height:20px;border-radius:50%;border:2px solid #ccc;
+  display:grid;place-items:center;flex-shrink:0;transition:all .2s;
+}
+.opt-btn.multi .opt-check{border-radius:4px}
+.opt-btn.active .opt-check{border-color:#15803d;background:#15803d}
+.opt-btn.active .opt-check::after{content:'✓';color:#fff;font-size:12px}
+
+/* ── Green CTA ── */
+.green-btn{
+  width:100%;border-radius:12px;background:#15803d;color:#fff;
+  padding:14px 0;font-size:16px;font-weight:600;text-align:center;
+  transition:background .2s;margin-top:20px;
+}
+.green-btn:hover{background:#166534}
+.green-btn:disabled{background:#e8e8e8;color:#999;cursor:not-allowed}
+
+/* ── Fixed bottom CTA ── */
+.bottom-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:#fff;border-top:1px solid #e8e8e8;padding:12px 24px;
+  box-shadow:0 -4px 12px rgba(0,0,0,.05);
+}
+.bottom-bar .shell{padding:0}
+
+/* ── Stepper control ── */
+.stepper{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-radius:16px;border:2px solid #e8f2ec;background:#f8fbf9;padding:16px 12px;
+}
+.step-circle{
+  width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:700;user-select:none;transition:all .2s;flex-shrink:0;
+}
+.step-circle.minus{border:2px solid #15803d;background:#fff;color:#15803d}
+.step-circle.plus{background:#15803d;color:#fff}
+.step-circle:active{transform:scale(.9)}
+.step-circle:disabled{background:#e8e8e8;color:#777;cursor:not-allowed;border-color:#e8e8e8}
+.stepper-val{flex:1;text-align:center}
+.stepper-val .num{font-size:40px;font-weight:800;line-height:1;color:#1a1a1a}
+.stepper-val .unit-label{font-size:15px;font-weight:500;color:#666;margin-left:6px}
+.stepper-val .alt{font-size:12px;color:#777;margin-top:4px}
+
+/* ── Unit toggle ── */
+.unit-toggle{
+  display:inline-flex;border-radius:9999px;border:1px solid #e8e8e8;background:#f0f3f1;padding:4px;
+  margin-bottom:12px;
+}
+.unit-toggle button{
+  min-width:64px;min-height:44px;border-radius:9999px;padding:6px 16px;
+  font-size:13px;font-weight:600;transition:all .2s;color:#666;
+}
+.unit-toggle button.active{background:#15803d;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* ── Transition screens ── */
+.trans-check{
+  width:64px;height:64px;border-radius:50%;background:#15803d;
+  display:grid;place-items:center;margin-bottom:20px;
+}
+.trans-check span{font-size:30px;color:#fff}
+.trans-title{text-align:center;font-size:22px;font-weight:700;color:#1a1a1a;letter-spacing:-.02em;margin-bottom:4px}
+.trans-sub{text-align:center;font-size:13px;color:#666;margin-bottom:24px}
+
+/* ── Recipe card ── */
+.recipe-card{
+  width:100%;border-radius:12px;border:1px solid #e8e8e8;background:#f8fbf9;
+  padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:20px;
+  opacity:0;transform:translateY(10px);transition:all .5s;
+}
+.recipe-card.show{opacity:1;transform:translateY(0)}
+.recipe-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.recipe-header span:first-child{font-size:13px;font-weight:600;color:#1a1a1a}
+.recipe-header span:last-child{font-size:12px;font-weight:700;color:#15803d}
+.recipe-bar{height:6px;border-radius:9999px;background:#e8e8e8;margin-bottom:12px;overflow:hidden}
+.recipe-bar-fill{height:100%;border-radius:9999px;background:#15803d;transition:width .7s}
+.recipe-row{display:flex;align-items:center;gap:8px;padding:2px 0;opacity:0;transform:translateX(-10px);transition:all .3s}
+.recipe-row.show{opacity:1;transform:translateX(0)}
+.recipe-row .icon{font-size:14px}
+.recipe-row .label{font-size:13px;color:#1a1a1a}
+.recipe-row .status{margin-left:auto;font-size:11px}
+.recipe-row .status.green{color:#15803d}
+.recipe-row .status.gray{color:#777}
+
+/* ── Doctor badge (centered) ── */
+.dr-badge{display:flex;flex-direction:column;align-items:center;gap:8px}
+.dr-avatar{width:64px;height:64px;border-radius:50%;border:2px solid #15803d;object-fit:cover}
+.dr-name{font-size:14px;font-weight:600;color:#1f2937}
+.dr-label{font-size:12px;font-weight:500;color:#15803d}
+
+/* ── Stars ── */
+.stars{display:flex;align-items:center;gap:2px}
+
+/* ── Lead form ── */
+.lead-input{
+  width:100%;border-radius:12px;border:1px solid #e0e0e0;background:#fff;
+  padding:14px 16px;font-size:16px;color:#1a1a1a;outline:none;transition:border .2s;
+}
+.lead-input::placeholder{color:#777}
+.lead-input:focus{border-color:#15803d}
+.lead-input.error{border-color:#c62828}
+.lead-error{font-size:13px;color:#c62828;margin-top:4px}
+.lead-hint{text-align:center;font-size:12px;color:#777;margin-top:16px}
+.email-suggest{font-size:13px;color:#555;margin-top:4px;text-align:left;width:100%;background:none;border:none;cursor:pointer;padding:0}
+.email-suggest strong{font-weight:600;color:#15803d;text-decoration:underline}
+
+/* ── Analysis ── */
+.analysis-score{font-size:48px;font-weight:800;color:#c62828;margin:4px 0 16px}
+.analysis-box{width:100%;border-radius:12px;border:1px solid #ffcdd2;background:#fff5f5;padding:20px;margin-bottom:20px}
+.analysis-badge{
+  display:inline-block;border-radius:9999px;background:#c62828;color:#fff;
+  padding:4px 12px;font-size:12px;font-weight:700;margin-bottom:12px;
+}
+.analysis-text{font-size:14px;color:#1a1a1a;margin-bottom:8px;line-height:1.5}
+.analysis-green{font-size:14px;font-weight:600;color:#15803d;line-height:1.5}
+
+.recipe-full{width:100%;border-radius:12px;border:2px solid #15803d;background:#f8fbf9;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.recipe-full-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:12px}
+.recipe-full-row{display:flex;align-items:center;gap:8px;padding:4px 0}
+.recipe-full-row.dim{opacity:.6}
+.recipe-full-row .lbl{font-size:14px;font-weight:500}
+.recipe-full-row .tag{margin-left:auto;font-size:11px}
+.recipe-full-note{text-align:center;font-size:13px;font-style:italic;color:#555;margin-top:12px}
+
+.benefits-list{width:100%;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.benefit-item{display:flex;align-items:center;gap:8px;border-radius:8px;background:#f0faf5;padding:12px 16px}
+.benefit-item span:first-child{color:#15803d}
+.benefit-item span:last-child{font-size:14px;color:#1a1a1a}
+
+.testimonial-card{width:100%;border-radius:12px;border:1px solid #e8e8e8;padding:20px;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.testimonial-card .quote{font-size:14px;font-style:italic;font-weight:600;color:#1a1a1a;margin-top:8px}
+.testimonial-card .who{font-size:13px;color:#666;margin-top:4px}
+
+/* ── How-to ── */
+.howto-step{
+  display:flex;align-items:flex-start;gap:12px;border-radius:12px;
+  border:1px solid #e8e8e8;background:#f8faf8;padding:14px;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.howto-num{
+  width:44px;height:44px;border-radius:50%;background:#15803d;color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;
+}
+.howto-step .title{font-size:14px;font-weight:700;color:#1a1a1a}
+.howto-step .desc{font-size:13px;color:#666}
+
+.tags-row{display:flex;gap:8px;margin-bottom:24px;width:100%}
+.tag-item{
+  flex:1;display:flex;align-items:center;gap:6px;
+  border-radius:8px;border:1px solid #d4edda;background:#f0faf5;padding:10px 12px;
+}
+.tag-item span:first-child{color:#15803d;flex-shrink:0}
+.tag-item span:last-child{font-size:12px;font-weight:600;line-height:1.3;color:#1a1a1a}
+
+/* ── Stories ── */
+.story-card{border-radius:12px;border:1px solid #e8e8e8;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.story-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.story-avatar{width:48px;height:48px;border-radius:50%;border:1px solid #e8e8e8;object-fit:cover}
+.story-who{font-size:13px;font-weight:600;color:#1a1a1a}
+.story-city{font-size:12px;color:#666}
+.story-quote{font-size:14px;font-weight:600;font-style:italic;color:#1a1a1a}
+
+/* ── Loading donut ── */
+.donut-wrap{position:relative;width:140px;height:140px;margin-bottom:32px}
+.donut-wrap svg{transform:rotate(-90deg)}
+.donut-pct{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:24px;font-weight:700;color:#1a1a1a;
+}
+.load-lines{display:flex;flex-direction:column;gap:8px;width:100%}
+.load-line{text-align:center;font-size:14px;opacity:0;transform:translateY(8px);transition:all .5s;color:#666}
+.load-line.show{opacity:1;transform:translateY(0)}
+.load-line.current{color:#15803d;font-weight:600}
+
+/* ── Guarantee ── */
+.guar-header{border-bottom:1px solid #e5e7eb;padding-bottom:16px;display:flex;align-items:center;gap:8px;margin-bottom:24px}
+.guar-seal{
+  margin:32px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:176px;height:176px;border-radius:50%;
+  border:6px double rgba(21,128,61,.3);background:rgba(21,128,61,.05);color:#15803d;
+  cursor:pointer;transition:transform .2s;
+}
+.guar-seal:active{transform:scale(.95)}
+.guar-seal .big{font-size:29px;font-weight:900;line-height:1}
+.guar-seal .small{font-size:10px;font-weight:700;text-transform:uppercase;margin-top:4px}
+.guar-toggle{
+  display:flex;align-items:center;gap:16px;width:100%;
+  border-radius:16px;border:1px solid #e5e7eb;background:#fff;padding:16px;
+  box-shadow:0 1px 3px rgba(0,0,0,.04);text-align:left;min-height:88px;cursor:pointer;
+}
+.toggle-track{
+  position:relative;width:56px;height:32px;border-radius:9999px;background:#e5e7eb;
+  flex-shrink:0;transition:background .2s;
+}
+.toggle-track.on{background:#15803d}
+.toggle-knob{
+  position:absolute;top:4px;width:24px;height:24px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s;
+  left:4px;
+}
+.toggle-track.on .toggle-knob{transform:translateX(24px)}
+.guar-final-btn{
+  width:100%;height:56px;border-radius:12px;background:#1f3a2e;color:#fff;
+  font-size:16px;font-weight:700;margin-top:20px;transition:opacity .2s;
+}
+.guar-final-btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ── Modal overlay ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.4);padding:24px;
+}
+.modal-box{
+  width:100%;max-width:340px;border-radius:16px;background:#fff;padding:24px;
+}
+.modal-overlay.blur{background:rgba(0,0,0,.3);backdrop-filter:blur(4px)}
+.toast-icon{font-size:36px;margin-bottom:12px}
+.toast-msg{text-align:center;font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:16px}
+.toast-bar{height:6px;border-radius:9999px;background:#e8e8e8;overflow:hidden;width:100%}
+.toast-bar-fill{height:100%;border-radius:9999px;background:#15803d;transition:width .1s linear}
+
+/* ── Top bar (simple) ── */
+.simple-top{position:fixed;top:0;left:0;right:0;z-index:50}
+.simple-top .bar{height:4px;border-radius:2px;background:#e5e7eb}
+.simple-top .bar-f{height:100%;border-radius:2px;background:#15803d;transition:width .3s}
+.simple-back{
+  position:fixed;left:12px;top:12px;z-index:50;
+  width:44px;height:44px;border-radius:50%;background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;
+}
+
+/* ── Utility ── */
+.hidden{display:none!important}
+.mb-3{margin-bottom:12px}
+.mt-1{margin-top:4px}
+.w-full{width:100%}
+.gap-3{gap:12px}
+.text-center{text-align:center}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeUp .4s ease both}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   Vireon Express Quiz — Vanilla JS (from Quiz.tsx)
+   ═══════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+
+/* ── Questions (from lib/quiz.ts) ── */
+var QUESTIONS = [
+  {id:"symptom",title:"Which of these problems describes your current situation?",help:"Your symptoms tell us which complementary ingredient you need.",multiple:true,options:["I lose my erection before finishing","I don't have the firmness I used to","I notice reduced size or girth","Less desire than before"]},
+  {id:"duration",title:"How long have you been noticing these changes?",help:"This helps us calculate the strength of your first dose.",options:["Less than 6 months","6 months to 2 years","2 to 5 years","More than 5 years"]},
+  {id:"baking_soda",title:"Do you have baking soda at home?",help:"It is the main ingredient of your protocol.",options:["Yes, I have some at home","No, but I can get it easily"],emojis:["✅","🛒"]},
+  {id:"lemon",title:"Do you have a fresh lemon or lemon juice at home?",help:"Lemon activates the alkaline reaction.",options:["Yes","No, but I can buy some"],emojis:["✅","🛒"]},
+  {id:"spice",title:"Do you have ginger, cinnamon or pepper at home?",help:"One of them is your third ingredient. Which one depends on your answers.",options:["Yes, I have at least one","I'm not sure"],emojis:["✅","⚠️"]},
+  {id:"allergy",title:"Are you allergic to any natural spice?",help:"We need to know this to adapt your formula safely.",options:["No, no allergies","Yes, I am allergic"],emojis:["✅","⚠️"]},
+  {id:"tried",title:"What have you already tried to fix this problem?",help:"This helps us exclude what does NOT work from your protocol.",multiple:true,options:["Viagra or Cialis","Natural supplements","Exercises (Kegel, etc.)","Psychological therapy","A visit to the urologist","Nothing — this is the first time I'm looking for help"]},
+  {id:"goal",title:"What is your main goal?",help:"This calibrates the strength of your formula.",options:["Get hard, lasting erections back","Increase penis size","Last longer in bed","All of the above"]},
+  {id:"sleep",title:"How many hours do you sleep per night?",help:"Sleep duration affects the best time to take the mix.",options:["Less than 5 hours","5 to 7 hours","7 to 9 hours","More than 9 hours"]},
+  {id:"water",title:"How much water do you drink per day?",help:"Hydration speeds up the alkaline reaction of baking soda.",options:["Almost none","Less than 34 oz (1 L)","34 to 68 oz (1–2 L)","More than 68 oz (2 L)"]},
+  {id:"routine",title:"What does your day look like?",help:"This determines the best time to take the mix.",multiple:true,options:["I work outside the home","I work from home (remote)","I take care of the home/family","I am a student","I am retired"]}
+];
+
+var AGE_BANDS = ["25 - 35 years","36 - 50 years","51 - 65 years","65+ years"];
+var AGE_MIDS = {"25 - 35 years":30,"36 - 50 years":43,"51 - 65 years":58,"65+ years":70};
+
+var STEP_OF_Q = [3,4,6,7,8,9,12,13,14,15,16];
+var STEP_ORDER = [1,2,3,4,5,6,7,8,9,10,10.5,11,12,13,14,15,16,17,18,19,20,21,22];
+
+function Qi(id){for(var i=0;i<QUESTIONS.length;i++)if(QUESTIONS[i].id===id)return i;return -1;}
+
+/* ── State ── */
+var S = {
+  stage:'age', qIdx:0,
+  answers:{}, ageBand:null, age:45, weight:78, unit:'lb',
+  guarantee:false, percent:0, line:0,
+  maxProgress:0,
+  leadName:'', leadEmail:'',
+  toast:null, exitModal:false, vslUnlocked:false, recipeReady:false,
+};
+
+/* ── Mirror detection ── */
+var params = new URLSearchParams(location.search);
+var CANONICAL = ['vireonmax.com','www.vireonmax.com','localhost'];
+var isMirror = params.has('twrclid') || params.has('twr_test') || CANONICAL.indexOf(location.hostname)===-1;
+
+function goOffer(){
+  sendLeadData('quiz_completed');
+  try{localStorage.setItem('esquiz_quiz_completed','1')}catch(e){}
+  if(isMirror){
+    var u=new URL(location.href);u.searchParams.set('pg','offer');location.assign(u.toString());
+  } else {
+    location.href='/offer'+location.search;
+  }
+}
+
+/* ── Lead helpers ── */
+function visitorId(){
+  try{
+    var v=localStorage.getItem('vireon_vid');
+    if(!v){v='v_'+Math.random().toString(36).substr(2,9)+Date.now();localStorage.setItem('vireon_vid',v);}
+    return v;
+  }catch(e){return 'v_anon';}
+}
+
+function sendLeadData(event){
+  try{
+    var payload={
+      event:event,
+      visitor_id:visitorId(),
+      name:S.leadName,email:S.leadEmail,
+      quiz_answers:Object.assign({},S.answers,{ageBand:S.ageBand,age:S.age,weight:S.weight,unit:S.unit}),
+      age_band:S.ageBand||String(S.age),
+      weight:Math.round(S.unit==='lb'?S.weight*2.20462:S.weight)+' '+S.unit,
+      url:location.href, ts:new Date().toISOString()
+    };
+    var base = isMirror ? 'https://vireonmax.com' : '';
+    fetch(base+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
+  }catch(e){}
+}
+
+/* ── Progress ── */
+function stepOf(){
+  var s=S.stage;
+  if(s==='age')return 1; if(s==='weight')return 2;
+  if(s==='question')return STEP_OF_Q[S.qIdx];
+  if(s==='saved')return 5; if(s==='confirmed')return 10;
+  if(s==='lead')return 10.5; if(s==='vsl')return 11;
+  if(s==='calibrated')return 17; if(s==='analysis')return 18;
+  if(s==='howto')return 19; if(s==='stories')return 20;
+  if(s==='loading')return 21; if(s==='guarantee')return 22;
+  return 23;
+}
+function progressOf(step){
+  var idx=STEP_ORDER.indexOf(step);if(idx<0)return 100;
+  return Math.round(((idx+1)/STEP_ORDER.length)*100);
+}
+function getProgress(){
+  var raw=progressOf(stepOf());
+  if(raw>S.maxProgress)S.maxProgress=raw;
+  return S.maxProgress;
+}
+function phaseLabel(){
+  var s=stepOf();
+  if(s<=4)return 'Profile assessment';
+  if(s<=10)return 'Ingredient check';
+  if(s<=16)return 'Dose calibration';
+  return 'Protocol ready';
+}
+function sectionLabel(){
+  var s=stepOf();
+  if(s>=2&&s<=4)return (s-1)+'/3';
+  if(s>=6&&s<=9)return (s-5)+'/4';
+  if(s>=12&&s<=16)return (s-11)+'/5';
+  return '';
+}
+
+/* ── Navigation ── */
+function advance(){
+  var c=S.stage;
+  if(c==='age'){S.stage='weight';}
+  else if(c==='weight'){S.stage='question';S.qIdx=0;}
+  else if(c==='question'){
+    if(S.qIdx===Qi('duration')){S.stage='saved';}
+    else if(S.qIdx===Qi('allergy')){S.stage='confirmed';}
+    else{var nx=S.qIdx+1;if(nx>=QUESTIONS.length){S.stage='calibrated';}else{S.qIdx=nx;}}
+  }
+  else if(c==='saved'){S.stage='question';S.qIdx=Qi('baking_soda');}
+  else if(c==='confirmed'){S.stage='lead';}
+  else if(c==='lead'){S.stage='vsl';}
+  else if(c==='vsl'){S.stage='question';S.qIdx=Qi('tried');}
+  else if(c==='calibrated'){S.stage='analysis';}
+  else if(c==='analysis'){S.stage='howto';}
+  else if(c==='howto'){S.stage='stories';}
+  else if(c==='stories'){S.stage='loading';}
+  else if(c==='loading'){S.stage='guarantee';}
+  else if(c==='guarantee'){goOffer();return;}
+  render();
+}
+function goBack(){
+  var c=S.stage;
+  if(c==='age')return;
+  if(c==='weight'){S.stage='age';}
+  else if(c==='question'){if(S.qIdx===0){S.stage='weight';}else{S.qIdx--;}}
+  else if(c==='saved'){S.stage='question';S.qIdx=Qi('duration');}
+  else if(c==='confirmed'){S.stage='question';S.qIdx=Qi('allergy');}
+  else if(c==='lead'){S.stage='confirmed';}
+  else if(c==='vsl'){S.stage='lead';}
+  else if(c==='calibrated'){S.stage='question';S.qIdx=QUESTIONS.length-1;}
+  else if(c==='analysis'){S.stage='calibrated';}
+  else if(c==='howto'){S.stage='analysis';}
+  else if(c==='stories'){S.stage='howto';}
+  else if(c==='loading'){S.stage='stories';}
+  else if(c==='guarantee'){S.stage='loading';}
+  render();
+}
+
+/* ── SVGs ── */
+var svgStar='<svg width="16" height="16" viewBox="0 0 20 20" fill="#d4a017"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.33L10 13.27l-4.77 2.51.91-5.33L2.27 6.68l5.34-.78z"/></svg>';
+var svgBack='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var svgVerify='<svg width="12" height="12" viewBox="0 0 24 24" fill="#15803d"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>';
+function stars5(){return '<div class="stars">'+svgStar+svgStar+svgStar+svgStar+svgStar+'</div>';}
+
+/* ── Header HTML ── */
+function headerHTML(){
+  var p=getProgress();
+  return '<div class="hdr"><div class="hdr-inner">'
+    +'<div class="hdr-row"><div class="hdr-left">'
+    +'<button class="back-btn" onclick="QUIZ.goBack()">'+svgBack+'</button>'
+    +'<img src="/esquizz/dr/dr-thompson.png" alt="Dr Michael Thompson" class="hdr-avatar" width="40" height="40">'
+    +'<div><div class="hdr-name">Dr Michael Thompson '+svgVerify+'</div>'
+    +'<span class="hdr-phase">'+phaseLabel()+'</span></div></div>'
+    +'<span class="hdr-section">'+sectionLabel()+'</span></div>'
+    +'<div class="bar-track"><div class="bar-fill" style="width:'+p+'%"></div></div>'
+    +'</div></div>';
+}
+
+/* ── Simple top bar ── */
+function simpleTopHTML(pct){
+  if(pct===undefined)pct=100;
+  return '<div class="simple-top"><div class="bar"><div class="bar-f" style="width:'+pct+'%"></div></div></div>'
+    +'<button class="simple-back" onclick="QUIZ.goBack()">'+svgBack+'</button>';
+}
+
+/* ── Doctor badge ── */
+function drBadgeHTML(){
+  return '<div class="dr-badge">'
+    +'<img src="/esquizz/dr/dr-thompson.png" alt="Dr Michael Thompson" class="dr-avatar" width="64" height="64">'
+    +'<div style="text-align:center"><p class="dr-name">Dr Michael Thompson</p><p class="dr-label">Certified protocol</p></div></div>';
+}
+
+/* ── Bottom bar ── */
+function bottomBarHTML(label,onclick,disabled){
+  return '<div class="bottom-bar"><div class="shell" style="padding:0"><button class="green-btn" onclick="'+onclick+'"'+(disabled?' disabled':'')+'>'+label+'</button></div></div>';
+}
+
+/* ── DOMAIN FIXES for email typo detection ── */
+var DOMAIN_FIXES={"gmial.com":"gmail.com","gmal.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gnail.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","hotmial.com":"hotmail.com","hotmal.com":"hotmail.com","hotmail.co":"hotmail.com","hotmail.con":"hotmail.com","yahooo.com":"yahoo.com","yaho.com":"yahoo.com","yahoo.co":"yahoo.com","yahoo.con":"yahoo.com","outlok.com":"outlook.com","outlook.co":"outlook.com","iclod.com":"icloud.com","icloud.co":"icloud.com","icloud.con":"icloud.com","aol.co":"aol.com"};
+function suggestEmail(v){var e=v.trim().toLowerCase(),at=e.lastIndexOf('@');if(at<1)return null;var fix=DOMAIN_FIXES[e.slice(at+1)];return fix?e.slice(0,at+1)+fix:null;}
+
+/* ═══════════════════ RENDER ═══════════════════ */
+function render(){
+  var app=document.getElementById('app');
+  var html='';
+
+  /* ── AGE STEP ── */
+  if(S.stage==='age'){
+    html+=headerHTML();
+    html+='<div style="padding-bottom:112px;padding-top:96px"><div class="shell">';
+    html+='<h2 class="step-title">What is your age?</h2>';
+    html+='<p class="step-help">This determines the concentration in your formula.</p>';
+    html+='<div class="opt-list" style="margin-bottom:16px">';
+    AGE_BANDS.forEach(function(band){
+      var active=S.ageBand===band;
+      html+='<button class="opt-btn'+(active?' active':'')+'" onclick="QUIZ.pickAge(\''+band.replace(/'/g,"\\'")+'\')">'
+        +'<span class="opt-check"></span><span>'+band+'</span></button>';
+    });
+    html+='</div>';
+    html+='<p style="text-align:center;font-size:13px;font-weight:500;color:#666;margin-bottom:8px">Or give your exact age:</p>';
+    html+='<div class="stepper">'
+      +'<button class="step-circle minus" onclick="QUIZ.ageStep(-1)"'+(S.age<=18?' disabled':'')+'>−</button>'
+      +'<div class="stepper-val"><span class="num">'+S.age+'</span><span class="unit-label">years</span></div>'
+      +'<button class="step-circle plus" onclick="QUIZ.ageStep(1)"'+(S.age>=95?' disabled':'')+'>+</button>'
+      +'</div>';
+    html+='</div></div>';
+    html+=bottomBarHTML('Continue','QUIZ.advance()');
+  }
+
+  /* ── WEIGHT STEP ── */
+  else if(S.stage==='weight'){
+    var shown=S.unit==='lb'?Math.round(S.weight*2.20462):S.weight;
+    var altVal=S.unit==='lb'?Math.round(S.weight):Math.round(S.weight*2.20462);
+    var altUnit=S.unit==='lb'?'kg':'lb';
+    html+=headerHTML();
+    html+='<div style="padding-bottom:112px;padding-top:96px"><div class="shell">';
+    html+='<h2 class="step-title">What is your current weight?</h2>';
+    html+='<p class="step-help">This fine-tunes your daily dose.</p>';
+    html+='<div style="display:flex;justify-content:center;margin-bottom:12px"><div class="unit-toggle">'
+      +'<button class="'+(S.unit==='lb'?'active':'')+'" onclick="QUIZ.setUnit(\'lb\')">lb</button>'
+      +'<button class="'+(S.unit==='kg'?'active':'')+'" onclick="QUIZ.setUnit(\'kg\')">kg</button>'
+      +'</div></div>';
+    html+='<div class="stepper">'
+      +'<button class="step-circle minus" onclick="QUIZ.weightStep(-1)">−</button>'
+      +'<div class="stepper-val"><span class="num" style="font-size:48px">'+shown+'</span><span class="unit-label">'+S.unit+'</span>'
+      +'<div class="alt">≈ '+altVal+' '+altUnit+'</div></div>'
+      +'<button class="step-circle plus" onclick="QUIZ.weightStep(1)">+</button>'
+      +'</div>';
+    html+='</div></div>';
+    html+=bottomBarHTML('Continue','QUIZ.advance()');
+  }
+
+  /* ── QUESTION STEPS ── */
+  else if(S.stage==='question'){
+    var q=QUESTIONS[S.qIdx];
+    var sel=S.answers[q.id]||[];
+    html+=headerHTML();
+    html+='<div style="padding-top:96px"><div class="shell">';
+    html+='<div class="animate-in" style="width:100%">';
+    html+='<h2 class="step-title">'+q.title+'</h2>';
+    html+='<p class="step-help">'+q.help+'</p>';
+    if(q.multiple) html+='<p class="step-multi-hint">Select all that apply, then tap Continue</p>';
+    html+='<div class="opt-list">';
+    q.options.forEach(function(opt,i){
+      var active=sel.indexOf(opt)!==-1;
+      var prefix=q.emojis&&q.emojis[i]?q.emojis[i]+' ':'';
+      var cls='opt-btn'+(active?' active':'')+(q.multiple?' multi':'');
+      html+='<button class="'+cls+'" onclick="QUIZ.answer('+S.qIdx+',\''+opt.replace(/'/g,"\\'")+'\')">'
+        +'<span class="opt-check"></span><span>'+prefix+opt+'</span>'
+        +(q.id==='duration'?'<span style="font-size:18px;color:#ccc;flex-shrink:0">›</span>':'')
+        +'</button>';
+    });
+    html+='</div>';
+    if(q.multiple){
+      html+='<button class="green-btn" onclick="QUIZ.advance()"'+(sel.length===0?' disabled':'')+'>Continue</button>';
+    }
+    html+='</div></div></div>';
+  }
+
+  /* ── SAVED (e5) ── */
+  else if(S.stage==='saved'){
+    html+=simpleTopHTML();
+    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:40px 24px 40px;padding-top:64px">';
+    html+='<div class="shell">';
+    html+='<div class="trans-check"><span>✓</span></div>';
+    html+='<h2 class="trans-title">✅ Profile saved</h2>';
+    html+='<p class="trans-sub">Checking your ingredients...</p>';
+    html+=recipeCardHTML(25,[
+      {label:'Baking soda',status:'pending'},{label:'Lemon juice',status:'pending'},
+      {label:'Cayenne pepper',status:'pending'},{label:'Turmeric',status:'pending'}
+    ]);
+    html+='<button class="green-btn" onclick="QUIZ.advance()">Continue</button>';
+    html+='</div></div>';
+  }
+
+  /* ── CONFIRMED (e10) ── */
+  else if(S.stage==='confirmed'){
+    html+=simpleTopHTML();
+    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:40px 24px 40px;padding-top:64px">';
+    html+='<div class="shell">';
+    html+='<div class="trans-check"><span>✓</span></div>';
+    html+='<h2 class="trans-title">✅ 3 out of 4 ingredients confirmed</h2>';
+    html+='<p class="trans-sub">Your recipe is 75% ready. All that is left is calibrating the doses.</p>';
+    html+=recipeCardHTML(75,[
+      {label:'Baking soda',status:'confirmed'},{label:'Lemon juice',status:'selected'},
+      {label:'Cayenne pepper',status:'calibrated'},{label:'Turmeric',status:'pending'}
+    ]);
+    html+='<button class="green-btn" onclick="QUIZ.advance()">Continue</button>';
+    html+='</div></div>';
+  }
+
+  /* ── LEAD CAPTURE ── */
+  else if(S.stage==='lead'){
+    html+=simpleTopHTML(75);
+    html+='<div style="padding:56px 0 40px"><div class="shell">';
+    html+=drBadgeHTML();
+    html+='<h2 class="step-title" style="margin-top:16px;font-size:22px">Where should we send your personalized protocol?</h2>';
+    html+='<p class="step-help" style="margin-bottom:20px;margin-top:8px;font-size:14px">Your recipe is 75% ready. Save your results to watch Dr Thompson\'s explanation and finish your dose.</p>';
+    html+='<form id="leadForm" style="display:flex;flex-direction:column;gap:12px;width:100%" onsubmit="QUIZ.submitLead(event)">';
+    html+='<div><input type="text" class="lead-input" id="leadName" placeholder="Your first name" value="'+esc(S.leadName)+'"></div>';
+    html+='<div><input type="email" class="lead-input" id="leadEmail" placeholder="Your best email" value="'+esc(S.leadEmail)+'" inputmode="email" autocapitalize="none" spellcheck="false"></div>';
+    html+='<div id="emailSuggest"></div>';
+    html+='<button type="submit" class="green-btn" style="margin-top:4px">Save my results →</button>';
+    html+='</form>';
+    html+='<p class="lead-hint">🔒 100% private. We never share your email.</p>';
+    html+='</div></div>';
+  }
+
+  /* ── VSL (e11) ── */
+  else if(S.stage==='vsl'){
+    html+='<div style="padding-top:16px"><div class="shell">';
+    html+=drBadgeHTML();
+    html+='<h2 class="step-title" style="margin-top:16px;font-size:22px">Watch this video before you continue</h2>';
+    html+='<p class="step-help" style="margin-bottom:16px">The specialist explains exactly how it works.</p>';
+    html+='<div style="width:100%;aspect-ratio:4/3;background:#f0f0f0;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px">'
+      +'<span style="color:#999;font-size:14px">Video player placeholder</span></div>';
+    if(!S.vslUnlocked){
+      html+='<p style="text-align:center;font-size:13px;color:#666;margin-top:12px">⏳ Watch the video — a button will appear when it\'s done</p>';
+    } else {
+      html+='<button class="green-btn animate-in" onclick="QUIZ.advance()">Continue</button>';
+    }
+    html+='</div></div>';
+  }
+
+  /* ── CALIBRATED (e17) ── */
+  else if(S.stage==='calibrated'){
+    html+=simpleTopHTML();
+    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:40px 24px 40px;padding-top:64px">';
+    html+='<div class="shell">';
+    html+='<div class="trans-check"><span>✓</span></div>';
+    html+='<h2 class="trans-title">✅ Dose calibrated</h2>';
+    html+='<p class="trans-sub">Your personalized protocol is ready.</p>';
+    html+=recipeCardHTML(90,[
+      {label:'Baking soda',status:'confirmed'},{label:'Lemon juice',status:'selected'},
+      {label:'Cayenne pepper',status:'calibrated'},{label:'Turmeric + doses',status:'pending'}
+    ]);
+    html+='<button class="green-btn" onclick="QUIZ.advance()">Continue</button>';
+    html+='</div></div>';
+  }
+
+  /* ── ANALYSIS (e18) ── */
+  else if(S.stage==='analysis'){
+    html+=simpleTopHTML();
+    html+='<div style="padding:24px 0 112px;padding-top:40px"><div class="shell">';
+    html+=drBadgeHTML();
+    html+='<h2 class="step-title" style="margin-top:16px">Your analysis result</h2>';
+    html+='<p style="font-size:13px;color:#666;margin-top:4px">Vascular blockage level</p>';
+    html+='<p class="analysis-score">7.4</p>';
+    html+='<div class="analysis-box">';
+    html+='<span class="analysis-badge">🔴 MODERATE TO HIGH BLOCKAGE</span>';
+    html+='<p class="analysis-text">Based on your answers, we see signs of significant vascular blockage caused by crystallized deposits.</p>';
+    html+='<p class="analysis-text">Your symptoms match a 60% to 89% blockage of blood flow to the penis.</p>';
+    html+='<p class="analysis-green">💡 With the right protocol you can start dissolving those deposits and get your erections back within the first few days.</p>';
+    html+='</div>';
+
+    html+='<div class="recipe-full">';
+    html+='<div class="recipe-full-title"><span>📋</span>Your personalized recipe</div>';
+    var rows=[
+      {icon:'✅',label:'Baking soda',tag:'— confirmed',dim:false},
+      {icon:'✅',label:'Lemon juice',tag:'— selected',dim:false},
+      {icon:'✅',label:'Cayenne pepper',tag:'— calibrated',dim:false},
+      {icon:'🔒',label:'Turmeric',tag:'— pending',dim:true},
+      {icon:'🔒',label:'Exact doses',tag:'— pending',dim:true}
+    ];
+    rows.forEach(function(r){
+      html+='<div class="recipe-full-row'+(r.dim?' dim':'')+'">'
+        +'<span>'+r.icon+'</span>'
+        +'<span class="lbl" style="color:'+(r.dim?'#666':'#1a1a1a')+'">'+r.label+'</span>'
+        +'<span class="tag" style="color:'+(r.dim?'#777':'#15803d')+'">'+r.tag+'</span></div>';
+    });
+    html+='<p class="recipe-full-note">To unlock the remaining ingredients and the exact doses, get the complete protocol.</p>';
+    html+='</div>';
+
+    html+='<p style="font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:12px">The benefits of the baking soda trick 🧪</p>';
+    html+='<div class="benefits-list">';
+    ["100% natural homemade recipe","Clears the blockages from the inside","Improves blood flow to the intimate area","Hard, long-lasting results","Visible improvement in size","No contraindications","Quick to prepare at home"].forEach(function(b){
+      html+='<div class="benefit-item"><span>✅</span><span>'+b+'</span></div>';
+    });
+    html+='</div>';
+
+    html+='<div class="testimonial-card">'+stars5()
+      +'<p class="quote">"In 5 days I got morning erections back like I was 20"</p>'
+      +'<p class="who">Richard, 54 — Tampa</p></div>';
+    html+='</div></div>';
+    html+=bottomBarHTML('Continue','QUIZ.advance()');
+  }
+
+  /* ── HOW TO USE (e19) ── */
+  else if(S.stage==='howto'){
+    html+=simpleTopHTML();
+    html+='<div style="padding-top:40px"><div class="shell">';
+    html+='<h2 class="step-title">How to use the baking soda trick</h2>';
+    html+='<p style="text-align:center;font-size:15px;color:#555;margin-bottom:24px">Simple, fast and effective</p>';
+    var steps=[["Prepare the mix","A simple recipe from your protocol"],["Drink it once a day","In the morning or before bed"],["Follow it for 30 days","The complete protocol"]];
+    html+='<div style="display:flex;flex-direction:column;gap:12px;width:100%;margin-bottom:24px">';
+    steps.forEach(function(s,i){
+      html+='<div class="howto-step animate-in" style="animation-delay:'+(i*100)+'ms">'
+        +'<div class="howto-num">'+(i+1)+'</div>'
+        +'<div><p class="title">'+s[0]+'</p><p class="desc">'+s[1]+'</p></div></div>';
+    });
+    html+='</div>';
+    html+='<div class="tags-row">';
+    ["Once a day","Easy to prepare","100% natural recipe"].forEach(function(t){
+      html+='<div class="tag-item"><span>✅</span><span>'+t+'</span></div>';
+    });
+    html+='</div>';
+    html+='<button class="green-btn" onclick="QUIZ.advance()">✅ Yes, I\'m committed</button>';
+    html+='</div></div>';
+  }
+
+  /* ── STORIES (e20) ── */
+  else if(S.stage==='stories'){
+    var stories=[
+      ["/esquizz/assets/t-james.jpg","James, 57","Dallas","In 4 days my morning erections were back. My wife couldn't believe it."],
+      ["/esquizz/assets/t-steve.jpg","Steve, 56","Phoenix","I spent $700 on Viagra. The baking soda cost me $2 and works better."],
+      ["/esquizz/assets/t-michael.jpg","Michael, 63","Denver","The urologist said it was normal at my age. Now I have sex 3 times a week."],
+      ["/esquizz/assets/t-paul.jpg","Paul, 61","Atlanta","My wife asked what had gotten into me. For 2 months we can't stop."]
+    ];
+    html+=simpleTopHTML();
+    html+='<div style="padding:48px 0 112px"><div class="shell">';
+    html+='<h2 class="step-title">Transformation stories</h2>';
+    html+='<p style="text-align:center;font-size:15px;color:#555;margin-bottom:20px">See what real men achieved with the baking soda trick</p>';
+    html+='<div style="display:flex;flex-direction:column;gap:12px;width:100%">';
+    stories.forEach(function(s){
+      html+='<div class="story-card"><div class="story-top">'
+        +'<img src="'+s[0]+'" alt="'+s[1]+'" class="story-avatar" width="48" height="48" loading="lazy">'
+        +'<div style="flex:1"><p class="story-who">'+s[1]+'</p><p class="story-city">'+s[2]+'</p></div>'
+        +stars5()+'</div>'
+        +'<p class="story-quote">"'+s[3]+'"</p></div>';
+    });
+    html+='</div>';
+    html+='</div></div>';
+    html+=bottomBarHTML('I want my protocol ⚡','QUIZ.advance()');
+  }
+
+  /* ── LOADING (e21) ── */
+  else if(S.stage==='loading'){
+    var r=50,circ=2*Math.PI*r;
+    html+='<div style="min-height:60vh;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px">';
+    html+='<div class="donut-wrap">'
+      +'<svg width="140" height="140" viewBox="0 0 140 140">'
+      +'<circle cx="70" cy="70" r="'+r+'" fill="none" stroke="#e8e8e8" stroke-width="4"/>'
+      +'<circle id="donutCircle" cx="70" cy="70" r="'+r+'" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+circ+'"/>'
+      +'</svg>'
+      +'<div class="donut-pct" id="donutPct">0%</div></div>';
+    html+='<div class="load-lines" id="loadLines">';
+    ["Checking your data...","Evaluating your levels...","Setting your personalized doses...","Finalizing your protocol..."].forEach(function(t,i){
+      html+='<div class="load-line" id="loadLine'+i+'">'+t+'</div>';
+    });
+    html+='</div></div>';
+  }
+
+  /* ── GUARANTEE (e22) ── */
+  else if(S.stage==='guarantee'){
+    html+='<div style="min-height:100vh;padding:20px"><div class="shell" style="max-width:430px">';
+    html+='<div class="guar-header">'
+      +'<img src="/esquizz/dr/dr-thompson.png" alt="Dr Michael Thompson" width="40" height="40" style="width:40px;height:40px;border-radius:50%;border:2px solid #15803d;object-fit:cover">'
+      +'<div><p style="font-size:12px;font-weight:600;color:#1f2937">Dr Michael Thompson</p>'
+      +'<p style="font-size:10px;color:#15803d">Certified protocol</p></div></div>';
+
+    html+='<p style="font-size:12px;font-weight:700;text-transform:uppercase;color:#15803d;margin-bottom:8px">Your protection</p>';
+    html+='<h1 style="font-size:32px;font-weight:800;line-height:1.06;color:#1f252e">Try Vireon <span style="color:#15803d">risk-free</span></h1>';
+    html+='<p style="margin-top:12px;font-size:16px;font-weight:500;line-height:1.6;color:#64748b">If the protocol is not right for you, request a full refund within 30 days. No complicated process.</p>';
+
+    html+='<button class="guar-seal" onclick="QUIZ.toggleGuarantee()">'
+      +'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-bottom:4px">'
+      +'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'
+      +'<path d="m9 12 2 2 4-4"/></svg>'
+      +'<span class="big">30-DAY</span><span class="small">Money-back guarantee</span></button>';
+    html+='<p style="text-align:center;font-size:11px;font-weight:700;text-transform:uppercase;color:#64748b">Tap the seal to activate</p>';
+
+    html+='<div style="margin-top:24px;display:flex;flex-direction:column;gap:12px">';
+    ["30 days to explore the complete protocol","A simple refund request if it is not for you"].forEach(function(t){
+      html+='<div style="display:flex;align-items:flex-start;gap:12px;font-size:14px;font-weight:600;color:#1f252e">'
+        +'<span style="color:#15803d">✔</span><span>'+t+'</span></div>';
+    });
+    html+='</div>';
+
+    html+='<button class="guar-toggle" onclick="QUIZ.toggleGuarantee()" style="margin-top:24px">'
+      +'<span class="toggle-track'+(S.guarantee?' on':'')+'"><span class="toggle-knob"></span></span>'
+      +'<span><span style="display:block;font-size:14px;font-weight:700;color:#1f252e">Activate my 30-day money-back guarantee</span>'
+      +'<span style="display:block;font-size:12px;color:#64748b;margin-top:4px">Your protection is included with either plan.</span></span></button>';
+
+    html+='<button class="guar-final-btn" onclick="QUIZ.goOffer()"'+(S.guarantee?'':' disabled')+'>See my final recommendation →</button>';
+    if(!S.guarantee) html+='<p style="text-align:center;font-size:12px;font-weight:600;color:#64748b;margin-top:12px">Activate your guarantee to continue</p>';
+    html+='</div></div>';
+  }
+
+  app.innerHTML=html;
+
+  /* Post-render hooks */
+  if(S.stage==='saved'||S.stage==='confirmed'||S.stage==='calibrated'){
+    setTimeout(function(){
+      var card=document.querySelector('.recipe-card');
+      if(card)card.classList.add('show');
+      setTimeout(function(){
+        document.querySelectorAll('.recipe-row').forEach(function(el,i){
+          setTimeout(function(){el.classList.add('show')},i*150);
+        });
+      },100);
+    },600);
+  }
+
+  if(S.stage==='loading') startLoading();
+
+  if(S.stage==='vsl'){
+    S.vslUnlocked=false;
+    setTimeout(function(){S.vslUnlocked=true;render();},75000);
+    /* For testing: unlock after 5s */
+    setTimeout(function(){S.vslUnlocked=true;render();},5000);
+  }
+
+  if(S.stage==='lead'){
+    var nameEl=document.getElementById('leadName');
+    var emailEl=document.getElementById('leadEmail');
+    if(nameEl)nameEl.addEventListener('input',function(){S.leadName=this.value;});
+    if(emailEl)emailEl.addEventListener('input',function(){
+      S.leadEmail=this.value;
+      var sug=suggestEmail(this.value);
+      var box=document.getElementById('emailSuggest');
+      if(box){
+        if(sug){
+          box.innerHTML='<button class="email-suggest" onclick="QUIZ.fixEmail(\''+sug+'\')">Did you mean <strong>'+sug+'</strong>?</button>';
+        } else { box.innerHTML=''; }
+      }
+    });
+  }
+}
+
+/* ── Recipe card builder ── */
+function recipeCardHTML(pct,items){
+  var h='<div class="recipe-card">';
+  h+='<div class="recipe-header"><span>📋 Your personalized recipe</span><span>'+pct+'%</span></div>';
+  h+='<div class="recipe-bar"><div class="recipe-bar-fill" style="width:0%"></div></div>';
+  h+='<div style="display:flex;flex-direction:column;gap:8px">';
+  items.forEach(function(item){
+    var icon=item.status==='pending'?'🔒':'✅';
+    var col=item.status==='pending'?'gray':'green';
+    h+='<div class="recipe-row"><span class="icon">'+icon+'</span><span class="label">'+item.label+'</span>'
+      +'<span class="status '+col+'">— '+item.status+'</span></div>';
+  });
+  h+='</div></div>';
+  return h;
+}
+
+/* ── Loading animation ── */
+function startLoading(){
+  var started=Date.now(),total=5500;
+  var circ=2*Math.PI*50;
+  var circle=document.getElementById('donutCircle');
+  var pctEl=document.getElementById('donutPct');
+  var tick=setInterval(function(){
+    var done=Date.now()-started;
+    var val=Math.min((done/total)*100,100);
+    if(circle)circle.setAttribute('stroke-dashoffset',String(circ-(val/100)*circ));
+    if(pctEl)pctEl.textContent=Math.round(val)+'%';
+    if(val>=100){clearInterval(tick);setTimeout(advance,300);}
+  },50);
+  [0,1,2,3].forEach(function(i){
+    setTimeout(function(){
+      var el=document.getElementById('loadLine'+i);
+      if(el){el.classList.add('show');el.classList.add('current');}
+      if(i>0){var prev=document.getElementById('loadLine'+(i-1));if(prev)prev.classList.remove('current');}
+    },i*1000);
+  });
+}
+
+/* ── Escape HTML ── */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ── Allergy exit modal ── */
+function showExitModal(){
+  var p=getProgress();
+  var overlay=document.createElement('div');
+  overlay.className='modal-overlay';
+  overlay.onclick=function(){closeModal();advance();};
+  overlay.innerHTML='<div class="modal-box" onclick="event.stopPropagation()">'
+    +'<p style="font-size:24px;margin-bottom:12px">⚠️</p>'
+    +'<h3 style="font-size:18px;font-weight:700;color:#1a1a1a;letter-spacing:-.02em;margin-bottom:12px">Wait — your analysis is already '+p+'% complete</h3>'
+    +'<p style="font-size:14px;line-height:1.6;color:#555;margin-bottom:12px">If you leave now, all your data will be lost and you\'ll have to start over.</p>'
+    +'<p style="font-size:14px;line-height:1.6;color:#555;margin-bottom:12px">Your personalized protocol will be ready in under 60 seconds.</p>'
+    +'<p style="font-size:13px;font-style:italic;color:#666;margin-bottom:20px">Crystallized deposits won\'t go away on their own. Every day without the protocol makes the blockage worse.</p>'
+    +'<button class="green-btn" onclick="QUIZ.closeModal();QUIZ.advance()">Continue my analysis →</button>'
+    +'</div>';
+  document.body.appendChild(overlay);
+}
+
+function closeModal(){
+  var m=document.querySelector('.modal-overlay');
+  if(m)m.remove();
+}
+
+/* ── Calibration toast ── */
+function showCalibrationToast(){
+  var overlay=document.createElement('div');
+  overlay.className='modal-overlay blur';
+  overlay.innerHTML='<div class="modal-box" style="text-align:center">'
+    +'<div class="toast-icon">💧</div>'
+    +'<p class="toast-msg">Calibrating the liquid proportions in your formula...</p>'
+    +'<div class="toast-bar"><div class="toast-bar-fill" id="toastBarFill" style="width:0%"></div></div>'
+    +'</div>';
+  document.body.appendChild(overlay);
+  var started=Date.now(),total=2500;
+  var tick=setInterval(function(){
+    var val=Math.min(((Date.now()-started)/total)*100,100);
+    var el=document.getElementById('toastBarFill');
+    if(el)el.style.width=val+'%';
+    if(val>=100){
+      clearInterval(tick);
+      setTimeout(function(){closeModal();advance();},200);
+    }
+  },30);
+}
+
+/* ═══════════════════ PUBLIC API ═══════════════════ */
+window.QUIZ={
+  advance:advance,
+  goBack:goBack,
+  goOffer:goOffer,
+
+  pickAge:function(band){
+    S.ageBand=band;
+    if(AGE_MIDS[band])S.age=AGE_MIDS[band];
+    render();
+  },
+  ageStep:function(d){
+    S.age=Math.min(95,Math.max(18,S.age+d));
+    render();
+  },
+  setUnit:function(u){S.unit=u;render();},
+  weightStep:function(d){
+    var shown=S.unit==='lb'?Math.round(S.weight*2.20462):S.weight;
+    var min=S.unit==='lb'?Math.round(40*2.20462):40;
+    var max=S.unit==='lb'?Math.round(200*2.20462):200;
+    var target=Math.min(max,Math.max(min,shown+d));
+    S.weight=S.unit==='lb'?target/2.20462:target;
+    render();
+  },
+
+  answer:function(qIdx,opt){
+    var q=QUESTIONS[qIdx];
+    var sel=S.answers[q.id]||[];
+    if(q.multiple){
+      var idx=sel.indexOf(opt);
+      if(idx===-1){sel.push(opt);}else{sel.splice(idx,1);}
+      S.answers[q.id]=sel;
+      render();return;
+    }
+    S.answers[q.id]=[opt];
+    if(q.id==='water'){render();showCalibrationToast();return;}
+    if(q.id==='allergy'){render();showExitModal();return;}
+    setTimeout(advance,500);
+    render();
+  },
+
+  submitLead:function(e){
+    e.preventDefault();
+    S.leadName=(document.getElementById('leadName')||{}).value||'';
+    S.leadEmail=(document.getElementById('leadEmail')||{}).value||'';
+    var name=S.leadName.trim(),email=S.leadEmail.trim().toLowerCase();
+    var valid=true,errs=[];
+    if(name.length<2){valid=false;errs.push('name');}
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,24}$/.test(email)){valid=false;errs.push('email');}
+    if(!valid){
+      if(errs.indexOf('name')!==-1){var n=document.getElementById('leadName');if(n){n.classList.add('error');}}
+      if(errs.indexOf('email')!==-1){var em=document.getElementById('leadEmail');if(em){em.classList.add('error');}}
+      return;
+    }
+    sendLeadData('lead');
+    advance();
+  },
+
+  fixEmail:function(corrected){
+    S.leadEmail=corrected;
+    var el=document.getElementById('leadEmail');
+    if(el)el.value=corrected;
+    var box=document.getElementById('emailSuggest');
+    if(box)box.innerHTML='';
+  },
+
+  toggleGuarantee:function(){S.guarantee=!S.guarantee;render();},
+  closeModal:closeModal
+};
+
+/* ── Init ── */
+visitorId();
+try{
+  var saved=JSON.parse(localStorage.getItem('vireon_lead')||'{}');
+  if(saved.email)S.leadEmail=saved.email;
+  if(saved.name)S.leadName=saved.name;
+}catch(e){}
+render();
+
+})();
+</script>
+<script src="/js/tracking.js"></script>
+</body>
+</html>

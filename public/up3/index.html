@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growth Method · Vireon Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+button{cursor:pointer;font:inherit;border:none;background:none}
+a{text-decoration:none}
+
+:root{--steel:#15803d;--steel-soft:#dcfce7;--steel-deep:#14532d;--ink:#0c1512;--muted:#555}
+
+.up3-page{min-height:100dvh;padding:16px 16px 120px;color:var(--ink);background:radial-gradient(circle at 50% 13%,rgba(220,252,231,.5),transparent 36%),linear-gradient(180deg,#f8faf9,#ecfdf5)}
+.up3-container{margin:0 auto;max-width:430px;width:100%}
+
+@keyframes upFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes shine{0%{left:-75%}60%,100%{left:125%}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes pulse{50%{opacity:.35}}
+
+/* Notice */
+.up3-notice{padding:6px 12px;text-align:center;border:1px solid rgba(239,68,68,.4);background:rgba(254,242,242,.7);border-radius:8px;margin-bottom:8px}
+.up3-notice p{font-size:10px;font-weight:900;letter-spacing:.025em;text-transform:uppercase;color:#b91c1c}
+
+/* Progress */
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.prog-eyebrow{font-size:9px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--steel-deep)}
+.prog-step{font-size:14px;font-weight:900;text-transform:uppercase;margin-top:2px}
+.prog-pct{border-radius:999px;border:1px solid var(--steel);background:rgba(255,255,255,.65);padding:4px 12px;font-size:10px;font-weight:900;color:var(--steel-deep)}
+.prog-track{height:6px;background:rgba(255,255,255,.75);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--steel-deep),var(--steel-soft),var(--steel))}
+
+/* Shell */
+.up3-shell{margin-top:16px;padding:24px;border-radius:22px;text-align:center;border:1px solid rgba(21,128,61,.18);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(240,253,244,.75));box-shadow:0 2px 6px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);backdrop-filter:blur(18px);animation:upFade .43s cubic-bezier(.22,1,.36,1) both}
+
+/* Status */
+.up3-status{display:inline-flex;gap:6px;align-items:center;border:1px solid rgba(21,128,61,.6);background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.up3-status-dot{width:6px;height:6px;border-radius:50%;background:var(--steel-deep);animation:pulse 1.8s infinite}
+.up3-status-label{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.22em;color:var(--steel-deep)}
+
+.up3-shell h1{font-size:22px;line-height:1.05;font-weight:900;text-transform:uppercase;margin:0 auto;max-width:370px}
+.up3-intro{font-size:13px;line-height:1.4;font-weight:700;max-width:340px;margin:12px auto 0}
+.up3-accent{color:var(--steel-deep)}
+
+/* Chart widget */
+.up3-measure{margin-top:24px;padding:20px;border-radius:16px;background:rgba(255,255,255,.9);border:2px solid var(--steel);box-shadow:0 16px 30px -22px #152e66;position:relative;overflow:hidden}
+.up3-measure-pill{position:absolute;top:8px;right:8px;font-size:9px;font-weight:900;text-transform:uppercase;color:#dc2626;background:#fee2e2;border-radius:999px;padding:3px 8px}
+.up3-measure-title{text-align:left;margin:0 0 16px;font-size:11px;font-weight:900;color:var(--steel-deep);text-transform:uppercase;letter-spacing:.055em;padding-right:85px}
+.up3-chart{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;height:116px;padding:24px 16px 0}
+.bar-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.bar-col.left{flex:0 0 72px}
+.bar-col.right{flex:1}
+.bar{position:relative;border-radius:8px 8px 0 0;transition:height .3s ease}
+.bar-old{height:64px;width:32px;background:#e2e8f0}
+.bar-new{width:48px;background:#22c55e}
+.bar-new::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.2);animation:pulse 1.4s infinite;border-radius:8px 8px 0 0}
+.bar-top{position:absolute;bottom:calc(100% + 10px);white-space:nowrap;font-size:11px;font-weight:700;left:50%;transform:translateX(-50%)}
+.bar-new .bar-top{font-size:13px;font-weight:900;color:#15803d}
+.bar-bottom{font-size:10px;font-weight:700;color:#64748b;margin-top:8px;white-space:nowrap}
+.bar-bottom.new{font-weight:900;text-transform:uppercase;color:#16a34a}
+.measure-btn{background:#0f172a;color:#fff;border:0;border-radius:12px;margin-top:24px;padding:12px;width:100%;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;transition:opacity .2s}
+.measure-btn:disabled{opacity:.5;cursor:default}
+.measure-disc{font-size:10px;color:#64748b;font-weight:500;margin-top:12px}
+
+/* Benefits */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:20px}
+.benefit{background:rgba(255,255,255,.8);border:1px solid rgba(21,128,61,.3);border-radius:8px;padding:8px 4px;text-align:center}
+.benefit .b-icon{font-size:16px}
+.benefit .b-label{font-size:9px;font-weight:900;text-transform:uppercase;color:var(--steel-deep)}
+
+/* Selection */
+.up3-selection{margin-top:20px;text-align:left;border:2px solid var(--steel);border-radius:16px;padding:16px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px -12px rgba(21,128,61,.4)}
+.sel-row{display:flex;gap:12px;align-items:center}
+.sel-icon{font-size:24px;line-height:1}
+.sel-content{flex:1;min-width:0}
+.sel-title{font-size:12px;font-weight:900;text-transform:uppercase;line-height:1.3}
+.sel-detail{font-size:11px;font-weight:700;color:var(--muted);margin-top:4px}
+.sel-check{width:28px;height:28px;flex-shrink:0;border-radius:6px;background:linear-gradient(135deg,var(--steel-deep),var(--steel));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(46,70,130,.3);font-size:19px;font-weight:900}
+
+/* Actions */
+.action-area{margin-top:16px}
+.up3-price{display:block;width:100%;max-width:310px;margin:0 auto 18px;padding:12px 18px;border:1px solid #22c55e;border-radius:14px;background:linear-gradient(145deg,#f0fff5,#f8fffb);text-align:center;box-shadow:0 7px 22px rgba(22,163,74,.13)}
+.up3-price-label{display:block;color:#64748b;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.6}
+.up3-price-value{display:block;color:#16a34a;font-size:30px;font-weight:900;line-height:1.2}
+
+.up3-cta{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:70px;padding:20px;border:2px solid #00ff9d;border-radius:16px;background:linear-gradient(135deg,#00c853 0%,#00e676 50%,#00c853 100%);color:#fff;text-shadow:0 1px 2px rgba(0,80,30,.5);font-size:17px;font-weight:900;line-height:1.3;letter-spacing:.035em;text-transform:uppercase;overflow:hidden;text-align:center;text-decoration:none;box-shadow:0 0 0 4px rgba(0,255,157,.18),0 12px 30px -8px rgba(0,200,83,.65),inset 0 1px 0 rgba(255,255,255,.4);animation:bounce 1.4s ease-in-out infinite}
+.up3-cta::after{content:"";position:absolute;left:-75%;top:0;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 2.4s infinite;pointer-events:none}
+
+.up3-guarantee{font-size:10px;font-weight:700;color:var(--steel-deep);text-transform:uppercase;letter-spacing:.025em;margin-top:12px}
+.up3-decline{display:block;width:100%;padding:6px;margin-top:12px;background:transparent;border:0;color:var(--muted);font-size:10px;font-weight:500;text-align:center;text-decoration:underline;text-underline-offset:2px}
+
+@media(max-width:370px){.up3-page{padding:12px 12px 100px}.up3-shell{padding:20px 16px}.up3-cta{font-size:15px;padding:18px 12px}.up3-shell h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main class="up3-page">
+  <div class="up3-container">
+    <header>
+      <div class="up3-notice"><p>⏳ FINAL STEP · This offer expires when you leave</p></div>
+      <div class="prog-top">
+        <div>
+          <p class="prog-eyebrow">Growth Module</p>
+          <p class="prog-step">Final Step</p>
+        </div>
+        <span class="prog-pct">99%</span>
+      </div>
+      <div class="prog-track" role="progressbar" aria-valuenow="99" aria-valuemin="0" aria-valuemax="100"><div class="prog-fill" style="width:99%"></div></div>
+    </header>
+
+    <section class="up3-shell" aria-label="Offer">
+      <div class="up3-status">
+        <span class="up3-status-dot" aria-hidden="true"></span>
+        <p class="up3-status-label">Final Step · Growth Program</p>
+      </div>
+      <h1>Maximize Your Results with the Growth Method</h1>
+      <p class="up3-intro">The protocol handles performance. The <span class="up3-accent">Growth Method</span> adds progressive exercises designed to support structural gains over 90 days. <strong>Used by over 8,900 men.</strong></p>
+
+      <!-- Growth simulator -->
+      <div class="up3-measure">
+        <span class="up3-measure-pill">Progress Simulator</span>
+        <p class="up3-measure-title">Growth Projection</p>
+        <div class="up3-chart" aria-label="Growth chart from 14 to 19.5 centimeters">
+          <div class="bar-col left">
+            <div class="bar bar-old"><span class="bar-top">Today</span></div>
+            <p class="bar-bottom">14 cm</p>
+          </div>
+          <div class="bar-col right">
+            <div class="bar bar-new" id="bar-new" style="height:57px"><span class="bar-top" id="bar-label">14.0 cm</span></div>
+            <p class="bar-bottom new">Week 12</p>
+          </div>
+        </div>
+        <button class="measure-btn" id="growth-btn" type="button">See Projected Results</button>
+        <p class="measure-disc">*Projected results based on the progressive exercise methodology. Individual results vary.</p>
+      </div>
+
+      <div class="benefits">
+        <div class="benefit"><p class="b-icon">📏</p><p class="b-label">Progressive</p></div>
+        <div class="benefit"><p class="b-icon">🔄</p><p class="b-label">90-Day Plan</p></div>
+        <div class="benefit"><p class="b-icon">📊</p><p class="b-label">Tracked</p></div>
+      </div>
+
+      <div class="up3-selection">
+        <div class="sel-row">
+          <span class="sel-icon" aria-hidden="true">📏</span>
+          <div class="sel-content">
+            <p class="sel-title">Yes, Add the Growth Method</p>
+            <p class="sel-detail">90-day progressive plan · Structured</p>
+          </div>
+          <span class="sel-check" aria-hidden="true">✓</span>
+        </div>
+      </div>
+
+      <div class="action-area">
+        <div class="up3-price" id="price-box">
+          <span class="up3-price-label">One-time payment</span>
+          <strong class="up3-price-value">$64.83</strong>
+        </div>
+        <a id="accept-btn" href="https://go.centerpag.com/PPU38CQHQEL?upsell=true" class="up3-cta">YES, ADD THE GROWTH METHOD →</a>
+        <p class="up3-guarantee">⏳ One-time offer · ✅ 90-Day Guarantee</p>
+        <button id="decline-btn" class="up3-decline" type="button">No, thanks — I'll skip the growth program</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/tracking.js"></script>
+<script>
+(function(){
+  /* ── Growth simulator ── */
+  var size=14,running=false,done=false;
+  var barEl=document.getElementById("bar-new");
+  var labelEl=document.getElementById("bar-label");
+  var btn=document.getElementById("growth-btn");
+
+  btn.addEventListener("click",function(){
+    if(running)return;
+    running=true;
+    btn.disabled=true;
+    btn.textContent="Calculating...";
+    var timer=setInterval(function(){
+      size=Math.min(19.5,size+0.5);
+      var pct=(size/19.5)*80;
+      barEl.style.height=pct+"px";
+      labelEl.textContent=size.toFixed(1)+" cm";
+      if(size>=19.5){
+        clearInterval(timer);
+        done=true;
+        btn.textContent="Projection Complete";
+      }
+    },300);
+  });
+
+  /* ── UTMs ── */
+  function appendUtms(url){try{var d=new URL(url);var sp=new URLSearchParams(window.location.search);sp.forEach(function(v,k){if(!d.searchParams.has(k))d.searchParams.set(k,v)});return d.toString()}catch(e){return url}}
+  function hasUtm(){return window.location.search.length>1}
+
+  var buyHref=appendUtms("https://go.centerpag.com/PPU38CQHQEL?upsell=true");
+  var acceptBtn=document.getElementById("accept-btn");
+  var declineBtn=document.getElementById("decline-btn");
+  acceptBtn.href=buyHref;
+
+  if(hasUtm()){
+    document.getElementById("price-box").style.display="none";
+    setTimeout(function(){acceptBtn.click()},14000);
+  }
+
+  acceptBtn.addEventListener("click",function(e){e.preventDefault();window.location.href=buyHref});
+  declineBtn.addEventListener("click",function(){
+    if(hasUtm()){window.location.href=buyHref}
+    else{window.location.href="/thanks"+window.location.search+window.location.hash}
+  });
+})();
+</script>
+</body>
+</html>

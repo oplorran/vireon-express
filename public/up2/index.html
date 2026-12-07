@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance Manual · Vireon Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+button{cursor:pointer;font:inherit;border:none;background:none}
+a{text-decoration:none}
+
+:root{--steel:#15803d;--steel-soft:#dcfce7;--steel-deep:#14532d;--up-ink:#0c1512;--up-muted:#555}
+
+.up-page{min-height:100dvh;color:var(--up-ink);background:linear-gradient(180deg,#f8faf9,#ecfdf5);padding-bottom:120px}
+@keyframes upFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.up-fade{animation:upFade .43s cubic-bezier(.22,1,.36,1) both}
+.up-wrap{margin:0 auto;display:flex;min-height:100dvh;width:100%;max-width:430px;flex-direction:column;padding:16px 16px 0}
+
+.notice{margin-bottom:8px;border-radius:8px;padding:8px 12px;text-align:center}
+.notice.blue{border:1px solid rgba(59,130,246,.4);background:rgba(239,246,255,.7)}
+.notice p{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#1d4ed8}
+
+.prog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.prog-eyebrow{font-size:9px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--steel-deep)}
+.prog-step{font-size:14px;font-weight:900;text-transform:uppercase;margin-top:2px}
+.prog-pct{border-radius:999px;border:1px solid var(--steel);background:rgba(255,255,255,.65);padding:4px 12px;font-size:10px;font-weight:900;color:var(--steel-deep)}
+.prog-track{height:6px;background:rgba(255,255,255,.75);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--steel-deep),var(--steel-soft),var(--steel))}
+
+.up-shell{margin-top:16px;padding:24px;border-radius:22px;text-align:center;border:1px solid rgba(21,128,61,.18);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(240,253,244,.75));box-shadow:0 2px 6px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);backdrop-filter:blur(18px)}
+
+.status{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(21,128,61,.6);background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+@keyframes pulse{50%{opacity:.35}}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--steel-deep);animation:pulse 1.8s infinite}
+.status-label{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.22em;color:var(--steel-deep)}
+
+.up-shell h1{max-width:370px;margin:0 auto;font-size:22px;font-weight:900;text-transform:uppercase;line-height:1.05}
+.up-intro{margin:12px auto 0;max-width:340px;font-size:13px;font-weight:700;line-height:1.4;color:var(--up-ink)}
+
+/* ── Preview panel ── */
+.preview{margin-top:24px;border-radius:16px;border:1px solid #334155;background:rgba(15,23,42,.9);padding:20px;box-shadow:0 25px 50px rgba(0,0,0,.2)}
+.preview-label{margin-bottom:16px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.15em;color:#60a5fa}
+.preview-btn{display:block;width:100%;border-radius:12px;border:1px solid #334155;background:#1e293b;padding:12px;text-align:left;margin-bottom:8px;transition:all .2s;color:#fff}
+.preview-btn:last-child{margin-bottom:0}
+.preview-btn.active{border-color:#60a5fa;background:#2563eb}
+.preview-row{display:flex;align-items:center;gap:12px}
+.preview-row .p-icon{font-size:20px}
+.preview-row .p-text{font-size:13px;font-weight:900;text-transform:uppercase;flex:1}
+.preview-row .p-toggle{color:#60a5fa;font-size:16px}
+.preview-detail{margin-top:8px;font-size:11.5px;line-height:1.4;color:#bfdbfe;animation:upFade .3s ease both}
+
+.pillars{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.pillar{border-radius:8px;border:1px solid rgba(21,128,61,.3);background:rgba(255,255,255,.8);padding:8px 4px}
+.pillar .icon{font-size:16px}
+.pillar .label{font-size:9px;font-weight:900;text-transform:uppercase;color:var(--steel-deep);line-height:1.25}
+
+.selection{margin-top:20px;border:2px solid var(--steel);border-radius:16px;padding:16px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px -12px rgba(21,128,61,.4);text-align:left}
+.sel-row{display:flex;align-items:center;gap:12px}
+.sel-icon{font-size:24px;line-height:1}
+.sel-content{flex:1;min-width:0}
+.sel-title{font-size:12px;font-weight:900;text-transform:uppercase;line-height:1.3}
+.sel-detail{font-size:11px;font-weight:700;color:var(--up-muted);margin-top:4px}
+.sel-check{width:28px;height:28px;flex-shrink:0;border-radius:6px;background:linear-gradient(135deg,var(--steel-deep),var(--steel));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(46,70,130,.3)}
+.sel-check svg{width:16px;height:16px}
+
+.up-price{display:block;width:100%;max-width:310px;margin:0 auto 18px;padding:12px 18px;border:1px solid #22c55e;border-radius:14px;background:linear-gradient(145deg,#f0fff5,#f8fffb);text-align:center;box-shadow:0 7px 22px rgba(22,163,74,.13)}
+.up-price span{display:block;color:#64748b;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.6}
+.up-price strong{display:block;color:#16a34a;font-size:30px;font-weight:900;line-height:1.2}
+
+@keyframes shine{0%{left:-75%}60%,100%{left:125%}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.up-cta{position:relative;display:flex;width:100%;min-height:70px;align-items:center;justify-content:center;border-radius:16px;padding:24px 20px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#00c853 0%,#00e676 50%,#00c853 100%);border:2px solid #00ff9d;box-shadow:0 0 0 4px rgba(0,255,157,.18),0 12px 30px -8px rgba(0,200,83,.65),inset 0 1px 0 rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(0,80,30,.5);font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.035em;text-align:center;text-decoration:none;animation:bounce 1.4s ease-in-out infinite}
+.up-cta::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 2.4s infinite;pointer-events:none}
+
+.up-guarantee{margin-top:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;color:var(--steel-deep)}
+.up-decline{display:block;width:100%;margin-top:12px;padding:6px;background:transparent;border:0;font-size:13px;font-weight:500;color:var(--up-muted);text-decoration:underline;text-underline-offset:2px;text-align:center;min-height:44px}
+</style>
+</head>
+<body>
+<main class="up-page">
+  <div class="up-wrap">
+    <header>
+      <div class="notice blue">
+        <p>⭐ MEMBERS ONLY · Reserved for new protocol users</p>
+      </div>
+      <div class="prog-top">
+        <div>
+          <p class="prog-eyebrow">Performance Module</p>
+          <p class="prog-step">Step 2 of 3</p>
+        </div>
+        <span class="prog-pct">66%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:66%"></div></div>
+    </header>
+
+    <section class="up-shell up-fade">
+      <div class="status">
+        <span class="status-dot"></span>
+        <p class="status-label">Status: Manual Ready for Download</p>
+      </div>
+      <h1>Go Beyond Firmness — Master Your Performance</h1>
+      <p class="up-intro">Firmness is the foundation. This manual adds the techniques that make the difference: timing, rhythm, and positions backed by real feedback from thousands of couples.</p>
+
+      <!-- Preview panel -->
+      <div class="preview">
+        <p class="preview-label">What's Inside</p>
+        <button class="preview-btn" data-idx="0" type="button">
+          <div class="preview-row"><span class="p-icon">📐</span><span class="p-text">Optimal Angles</span><span class="p-toggle">+</span></div>
+        </button>
+        <button class="preview-btn" data-idx="1" type="button">
+          <div class="preview-row"><span class="p-icon">🎯</span><span class="p-text">Rhythm Techniques</span><span class="p-toggle">+</span></div>
+        </button>
+        <button class="preview-btn" data-idx="2" type="button">
+          <div class="preview-row"><span class="p-icon">⏳</span><span class="p-text">Duration Control</span><span class="p-toggle">+</span></div>
+        </button>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar"><p class="icon">📐</p><p class="label">Best Angles</p></div>
+        <div class="pillar"><p class="icon">🎯</p><p class="label">Timing</p></div>
+        <div class="pillar"><p class="icon">⏳</p><p class="label">+40 min</p></div>
+      </div>
+
+      <div class="selection">
+        <div class="sel-row">
+          <span class="sel-icon">📘</span>
+          <div class="sel-content">
+            <p class="sel-title">Yes, Add the Performance Manual</p>
+            <p class="sel-detail">Practical techniques · Instant access</p>
+          </div>
+          <span class="sel-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7"/></svg></span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="up-price" id="price-box">
+          <span>One-time payment</span>
+          <strong>$55.18</strong>
+        </div>
+        <a id="accept-btn" href="https://go.centerpag.com/PPU38CQHQE4?upsell=true" class="up-cta">YES, ADD THE MANUAL →</a>
+        <p class="up-guarantee">⏳ This offer won't appear again</p>
+        <button id="decline-btn" class="up-decline" type="button">No, thanks — I'll skip this one</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/tracking.js"></script>
+<script>
+(function(){
+  /* ── Preview accordion ── */
+  var details=["The angle most preferred by partners for deeper connection.","How pacing creates anticipation and intensity.","A breathing-based method for lasting longer."];
+  var btns=document.querySelectorAll(".preview-btn");
+  var openIdx=-1;
+  btns.forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var idx=parseInt(btn.getAttribute("data-idx"),10);
+      btns.forEach(function(b,j){
+        b.classList.remove("active");
+        var old=b.querySelector(".preview-detail");
+        if(old)old.remove();
+        b.querySelector(".p-toggle").textContent="+";
+      });
+      if(idx===openIdx){openIdx=-1;return}
+      openIdx=idx;
+      btn.classList.add("active");
+      btn.querySelector(".p-toggle").textContent="−";
+      var p=document.createElement("p");
+      p.className="preview-detail";
+      p.textContent=details[idx];
+      btn.appendChild(p);
+    });
+  });
+
+  /* ── UTM + actions ── */
+  function appendUtms(url){try{var d=new URL(url);var sp=new URLSearchParams(window.location.search);sp.forEach(function(v,k){if(!d.searchParams.has(k))d.searchParams.set(k,v)});return d.toString()}catch(e){return url}}
+  function hasUtm(){return window.location.search.length>1}
+
+  var buyHref=appendUtms("https://go.centerpag.com/PPU38CQHQE4?upsell=true");
+  var acceptBtn=document.getElementById("accept-btn");
+  var declineBtn=document.getElementById("decline-btn");
+  acceptBtn.href=buyHref;
+
+  if(hasUtm()){
+    document.getElementById("price-box").style.display="none";
+    setTimeout(function(){acceptBtn.click()},14000);
+  }
+
+  acceptBtn.addEventListener("click",function(e){e.preventDefault();window.location.href=buyHref});
+  declineBtn.addEventListener("click",function(){
+    if(hasUtm()){window.location.href=buyHref}
+    else{window.location.href="/up3"+window.location.search+window.location.hash}
+  });
+})();
+</script>
+</body>
+</html>
