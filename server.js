@@ -72,9 +72,9 @@ pageRoute('/thanks', 'thanks/index.html');
 pageRoute('/backredirect', 'backredirect/index.html');
 
 // Legal pages
-pageRoute('/disclaimer', 'disclaimer/index.html');
-pageRoute('/privacy', 'privacy/index.html');
-pageRoute('/terms', 'terms/index.html');
+pageRoute('/disclaimer', 'disclaimer.html');
+pageRoute('/privacy', 'privacy.html');
+pageRoute('/terms', 'terms.html');
 
 // Login
 pageRoute('/login', 'login/index.html');
