@@ -68,6 +68,10 @@ pageRoute('/offer', 'offer/index.html');
 pageRoute('/up1', 'up1/index.html');
 pageRoute('/up2', 'up2/index.html');
 pageRoute('/up3', 'up3/index.html');
+pageRoute('/up4', 'up4/index.html');
+pageRoute('/up5', 'up5/index.html');
+pageRoute('/up6', 'up6/index.html');
+pageRoute('/up7', 'up7/index.html');
 pageRoute('/thanks', 'thanks/index.html');
 pageRoute('/backredirect', 'backredirect/index.html');
 

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maintenance Protocol 365 · Vireon Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+button{cursor:pointer;font:inherit;border:none;background:none}
+a{text-decoration:none}
+
+:root{--steel:#15803d;--steel-soft:#dcfce7;--steel-deep:#14532d;--up-ink:#0c1512;--up-muted:#555}
+
+.up-page{min-height:100dvh;color:var(--up-ink);background:linear-gradient(180deg,#f8faf9,#ecfdf5);padding-bottom:120px}
+@keyframes upFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.up-fade{animation:upFade .43s cubic-bezier(.22,1,.36,1) both}
+.up-wrap{margin:0 auto;display:flex;min-height:100dvh;width:100%;max-width:430px;flex-direction:column;padding:16px 16px 0}
+
+.notice{margin-bottom:8px;border-radius:8px;padding:8px 12px;text-align:center}
+.notice.red{border:1px solid rgba(239,68,68,.4);background:rgba(254,242,242,.7)}
+.notice.red p{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#b91c1c}
+
+.prog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.prog-eyebrow{font-size:9px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--steel-deep)}
+.prog-step{font-size:14px;font-weight:900;text-transform:uppercase;margin-top:2px}
+.prog-pct{border-radius:999px;border:1px solid var(--steel);background:rgba(255,255,255,.65);padding:4px 12px;font-size:10px;font-weight:900;color:var(--steel-deep)}
+.prog-track{height:6px;background:rgba(255,255,255,.75);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--steel-deep),var(--steel-soft),var(--steel));transition:width .5s}
+
+.up-shell{margin-top:16px;padding:24px;border-radius:22px;text-align:center;border:1px solid rgba(21,128,61,.18);background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(240,253,244,.75));box-shadow:0 2px 6px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);backdrop-filter:blur(18px)}
+
+.status{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(21,128,61,.6);background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+@keyframes pulse{50%{opacity:.35}}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--steel-deep);animation:pulse 1.8s infinite}
+.status-label{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.22em;color:var(--steel-deep)}
+
+.up-shell h1{max-width:370px;margin:0 auto;font-size:22px;font-weight:900;text-transform:uppercase;line-height:1.05}
+.up-intro{margin:12px auto 0;max-width:340px;font-size:13px;font-weight:700;line-height:1.4;color:var(--up-ink)}
+
+/* ── Regression chart ── */
+.up-chart{margin-top:24px;padding:20px;border-radius:16px;background:rgba(255,255,255,.9);border:2px solid var(--steel);box-shadow:0 16px 30px -22px #14532d;position:relative;overflow:hidden}
+.up-chart-pill{position:absolute;top:8px;right:8px;font-size:9px;font-weight:900;text-transform:uppercase;color:#dc2626;background:#fee2e2;border-radius:999px;padding:3px 8px}
+.up-chart-title{text-align:left;margin:0 0 16px;font-size:11px;font-weight:900;color:var(--steel-deep);text-transform:uppercase;letter-spacing:.055em;padding-right:85px}
+.chart{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;height:116px;padding:24px 16px 0}
+.bar-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.bar-col.left{flex:0 0 72px}
+.bar-col.right{flex:1}
+.bar{position:relative;border-radius:8px 8px 0 0;transition:height .3s ease}
+.bar-old{height:64px;width:32px;background:#e2e8f0}
+.bar-new{width:48px;background:#22c55e}
+.bar-new::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.2);animation:pulse 1.4s infinite;border-radius:8px 8px 0 0}
+.bar-top{position:absolute;bottom:calc(100% + 10px);white-space:nowrap;font-size:11px;font-weight:700;left:50%;transform:translateX(-50%)}
+.bar-new .bar-top{font-size:13px;font-weight:900;color:#15803d}
+.bar-bottom{font-size:10px;font-weight:700;color:#64748b;margin-top:8px;white-space:nowrap}
+.bar-bottom.new{font-weight:900;text-transform:uppercase;color:#16a34a}
+.measure-btn{background:#0f172a;color:#fff;border:0;border-radius:12px;margin-top:24px;padding:12px;width:100%;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;transition:opacity .2s}
+.measure-btn:disabled{opacity:.5;cursor:default}
+.measure-disc{font-size:10px;color:#64748b;font-weight:500;margin-top:12px}
+
+.pillars{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.pillar{border-radius:8px;border:1px solid rgba(21,128,61,.3);background:rgba(255,255,255,.8);padding:8px 4px}
+.pillar .icon{font-size:16px}
+.pillar .label{font-size:9px;font-weight:900;text-transform:uppercase;color:var(--steel-deep);line-height:1.25}
+
+.selection{margin-top:20px;border:2px solid var(--steel);border-radius:16px;padding:16px;background:rgba(255,255,255,.9);box-shadow:0 8px 24px -12px rgba(21,128,61,.4);text-align:left}
+.sel-row{display:flex;align-items:center;gap:12px}
+.sel-icon{font-size:24px;line-height:1}
+.sel-content{flex:1;min-width:0}
+.sel-title{font-size:12px;font-weight:900;text-transform:uppercase;line-height:1.3}
+.sel-detail{font-size:11px;font-weight:700;color:var(--up-muted);margin-top:4px}
+.sel-check{width:28px;height:28px;flex-shrink:0;border-radius:6px;background:linear-gradient(135deg,var(--steel-deep),var(--steel));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(46,70,130,.3)}
+.sel-check svg{width:16px;height:16px}
+
+.up-price{display:block;width:100%;max-width:310px;margin:0 auto 18px;padding:12px 18px;border:1px solid #22c55e;border-radius:14px;background:linear-gradient(145deg,#f0fff5,#f8fffb);text-align:center;box-shadow:0 7px 22px rgba(22,163,74,.13)}
+.up-price span{display:block;color:#64748b;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.6}
+.up-price strong{display:block;color:#16a34a;font-size:30px;font-weight:900;line-height:1.2}
+
+@keyframes shine{0%{left:-75%}60%,100%{left:125%}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.up-cta{position:relative;display:flex;width:100%;min-height:70px;align-items:center;justify-content:center;border-radius:16px;padding:24px 20px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#00c853 0%,#00e676 50%,#00c853 100%);border:2px solid #00ff9d;box-shadow:0 0 0 4px rgba(0,255,157,.18),0 12px 30px -8px rgba(0,200,83,.65),inset 0 1px 0 rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(0,80,30,.5);font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.035em;text-align:center;text-decoration:none;animation:bounce 1.4s ease-in-out infinite}
+.up-cta::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 2.4s infinite;pointer-events:none}
+
+.up-guarantee{margin-top:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;color:var(--steel-deep)}
+.up-decline{display:block;width:100%;margin-top:12px;padding:6px;background:transparent;border:0;font-size:13px;font-weight:500;color:var(--up-muted);text-decoration:underline;text-underline-offset:2px;text-align:center;min-height:44px}
+</style>
+</head>
+<body>
+<main class="up-page">
+  <div class="up-wrap">
+    <header>
+      <div class="notice red">
+        <p>⚠️ URGENT · Your protocol is unfinished</p>
+      </div>
+      <div class="prog-top">
+        <div>
+          <p class="prog-eyebrow">Maintenance Module</p>
+          <p class="prog-step">Step 4 of 7</p>
+        </div>
+        <span class="prog-pct">57%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:57%"></div></div>
+    </header>
+
+    <section class="up-shell up-fade">
+      <div class="status">
+        <span class="status-dot"></span>
+        <p class="status-label">Status: Awaiting Confirmation</p>
+      </div>
+      <h1>What Happens After Day 90?</h1>
+      <p class="up-intro">The growth you just unlocked is real — but the body always tries to return to its old pattern. Without a maintenance protocol, every centimeter you gained starts to fade once the treatment ends.</p>
+
+      <!-- Regression chart -->
+      <div class="up-chart">
+        <span class="up-chart-pill">Regression Risk</span>
+        <p class="up-chart-title">Projected Without Maintenance</p>
+        <div class="chart" aria-label="Chart from 19.5 centimeters down to 15.5 centimeters">
+          <div class="bar-col left">
+            <div class="bar bar-old"><span class="bar-top">Week 12</span></div>
+            <p class="bar-bottom">19.5 cm</p>
+          </div>
+          <div class="bar-col right">
+            <div class="bar bar-new" id="bar-new" style="height:80px"><span class="bar-top" id="bar-label">19.5 cm</span></div>
+            <p class="bar-bottom new">Month 12</p>
+          </div>
+        </div>
+        <button class="measure-btn" id="regr-btn" type="button">See Projected Regression</button>
+        <p class="measure-disc">*Projection based on reported outcomes of members without a maintenance plan. Individual results vary.</p>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar"><p class="icon">🔒</p><p class="label">Locked Results</p></div>
+        <div class="pillar"><p class="icon">♻️</p><p class="label">No Regression</p></div>
+        <div class="pillar"><p class="icon">📆</p><p class="label">365 Days</p></div>
+      </div>
+
+      <div class="selection">
+        <div class="sel-row">
+          <span class="sel-icon">🔒</span>
+          <div class="sel-content">
+            <p class="sel-title">Yes, Lock In My Results for 365 Days</p>
+            <p class="sel-detail">Keeps every gain · Permanent maintenance</p>
+          </div>
+          <span class="sel-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7"/></svg></span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="up-price" id="price-box">
+          <span>One-time payment</span>
+          <strong>$79.90</strong>
+        </div>
+        <a id="accept-btn" href="" class="up-cta">🔥 YES! LOCK IN MY RESULTS →</a>
+        <p class="up-guarantee">✅ 365 days of guided maintenance</p>
+        <button id="decline-btn" class="up-decline" type="button">No thanks, I'll risk losing everything I gained</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/tracking.js"></script>
+<script>
+(function(){
+  /* ── Regression projection ── */
+  var size=19.5,running=false;
+  var barEl=document.getElementById("bar-new");
+  var labelEl=document.getElementById("bar-label");
+  var btn=document.getElementById("regr-btn");
+  btn.addEventListener("click",function(){
+    if(running)return;
+    running=true;
+    btn.disabled=true;
+    btn.textContent="Calculating...";
+    var timer=setInterval(function(){
+      size=Math.max(15.5,size-0.5);
+      var pct=(size/19.5)*80;
+      barEl.style.height=pct+"px";
+      labelEl.textContent=size.toFixed(1)+" cm";
+      if(size<=15.5){
+        clearInterval(timer);
+        btn.textContent="Projection Complete";
+      }
+    },300);
+  });
+
+  /* ── UTM + actions ── */
+  var CHECKOUT="";           /* link de checkout (vazio por enquanto) */
+  var NEXT="/up5";           /* próximo upsell quando não há checkout */
+  function appendUtms(url){try{var d=new URL(url);var sp=new URLSearchParams(window.location.search);sp.forEach(function(v,k){if(!d.searchParams.has(k))d.searchParams.set(k,v)});return d.toString()}catch(e){return url}}
+  function hasUtm(){return window.location.search.length>1}
+
+  var buyHref=CHECKOUT?appendUtms(CHECKOUT):"";
+  if(buyHref&&window.withSck)buyHref=withSck(buyHref);
+  var acceptBtn=document.getElementById("accept-btn");
+  var declineBtn=document.getElementById("decline-btn");
+  if(buyHref)acceptBtn.href=buyHref;
+
+  if(buyHref&&hasUtm()){
+    document.getElementById("price-box").style.display="none";
+    setTimeout(function(){acceptBtn.click()},14000);
+  }
+
+  acceptBtn.addEventListener("click",function(e){
+    e.preventDefault();
+    window.location.href=(buyHref?buyHref:NEXT)+window.location.search+window.location.hash;
+  });
+  declineBtn.addEventListener("click",function(){
+    var dest=(hasUtm()&&buyHref)?buyHref:NEXT;
+    window.location.href=dest+window.location.search+window.location.hash;
+  });
+})();
+</script>
+</body>
+</html>

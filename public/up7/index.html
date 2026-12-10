@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIP Protocol · Vireon Protocol</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+button{cursor:pointer;font:inherit;border:none;background:none}
+a{text-decoration:none}
+
+:root{--steel:#15803d;--steel-soft:#dcfce7;--steel-deep:#14532d;--up-ink:#0c1512;--up-muted:#555;--gold:#b8860b}
+
+.up-page{min-height:100dvh;color:var(--up-ink);background:linear-gradient(180deg,#f8faf9,#ecfdf5);padding-bottom:120px}
+@keyframes upFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.up-fade{animation:upFade .43s cubic-bezier(.22,1,.36,1) both}
+.up-wrap{margin:0 auto;display:flex;min-height:100dvh;width:100%;max-width:430px;flex-direction:column;padding:16px 16px 0}
+
+.notice{margin-bottom:8px;border-radius:8px;padding:8px 12px;text-align:center}
+.notice.gold{border:1px solid rgba(202,138,4,.5);background:linear-gradient(90deg,rgba(254,249,195,.9),rgba(254,252,232,.9))}
+.notice.gold p{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#a16207}
+
+.prog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.prog-eyebrow{font-size:9px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--steel-deep)}
+.prog-step{font-size:14px;font-weight:900;text-transform:uppercase;margin-top:2px}
+.prog-pct{border-radius:999px;border:1px solid var(--steel);background:rgba(255,255,255,.65);padding:4px 12px;font-size:10px;font-weight:900;color:var(--steel-deep)}
+.prog-track{height:6px;background:rgba(255,255,255,.75);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--steel-deep),var(--steel-soft),var(--steel));transition:width .5s}
+
+.up-shell{margin-top:16px;padding:24px;border-radius:22px;text-align:center;border:1px solid rgba(202,138,4,.35);background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(254,252,232,.8));box-shadow:0 2px 6px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);backdrop-filter:blur(18px)}
+
+.status{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(202,138,4,.7);background:rgba(255,255,255,.75);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+@keyframes pulse{50%{opacity:.35}}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite}
+.status-label{font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.22em;color:var(--gold)}
+
+.up-shell h1{max-width:370px;margin:0 auto;font-size:22px;font-weight:900;text-transform:uppercase;line-height:1.05}
+.up-intro{margin:12px auto 0;max-width:340px;font-size:13px;font-weight:700;line-height:1.4;color:var(--up-ink)}
+
+/* ── VIP card ── */
+.vip-card{margin-top:24px;border-radius:16px;padding:20px;background:linear-gradient(155deg,#1c1917,#292524);border:1px solid var(--gold);box-shadow:0 25px 50px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.vip-card::before{content:"";position:absolute;top:-50%;left:-75%;width:60%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,215,0,.14),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite;pointer-events:none}
+.vip-label{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.vip-label span{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.2em;color:var(--gold)}
+.vip-list{list-style:none;margin:0;padding:0;text-align:left}
+.vip-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,215,0,.14)}
+.vip-item:last-child{border-bottom:0}
+.vip-item .v-icon{font-size:16px;width:20px;text-align:center}
+.vip-item .v-text{font-size:12px;font-weight:700;color:#fafaf9;line-height:1.3}
+
+.pillars{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.pillar{border-radius:8px;border:1px solid rgba(202,138,4,.4);background:rgba(255,255,255,.85);padding:8px 4px}
+.pillar .icon{font-size:16px}
+.pillar .label{font-size:9px;font-weight:900;text-transform:uppercase;color:var(--gold);line-height:1.25}
+
+.selection{margin-top:20px;border:2px solid var(--gold);border-radius:16px;padding:16px;background:rgba(255,255,255,.92);box-shadow:0 8px 24px -12px rgba(202,138,4,.5);text-align:left}
+.sel-row{display:flex;align-items:center;gap:12px}
+.sel-icon{font-size:24px;line-height:1}
+.sel-content{flex:1;min-width:0}
+.sel-title{font-size:12px;font-weight:900;text-transform:uppercase;line-height:1.3}
+.sel-detail{font-size:11px;font-weight:700;color:var(--up-muted);margin-top:4px}
+.sel-check{width:28px;height:28px;flex-shrink:0;border-radius:6px;background:linear-gradient(135deg,#a16207,var(--gold));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(161,98,7,.4)}
+.sel-check svg{width:16px;height:16px}
+
+.up-price{display:block;width:100%;max-width:310px;margin:0 auto 18px;padding:12px 18px;border:1px solid var(--gold);border-radius:14px;background:linear-gradient(145deg,#fffdf0,#fffbeb);text-align:center;box-shadow:0 7px 22px rgba(202,138,4,.18)}
+.up-price span{display:block;color:#92722a;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1.6}
+.up-price strong{display:block;color:#a16207;font-size:30px;font-weight:900;line-height:1.2}
+
+@keyframes shine{0%{left:-75%}60%,100%{left:125%}}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.up-cta{position:relative;display:flex;width:100%;min-height:70px;align-items:center;justify-content:center;border-radius:16px;padding:24px 20px;overflow:hidden;color:#fff;background:linear-gradient(135deg,#b8860b 0%,#d4a017 50%,#b8860b 100%);border:2px solid #ffd700;box-shadow:0 0 0 4px rgba(255,215,0,.18),0 12px 30px -8px rgba(184,134,11,.65),inset 0 1px 0 rgba(255,255,255,.4);text-shadow:0 1px 2px rgba(80,55,0,.6);font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.035em;text-align:center;text-decoration:none;animation:bounce 1.4s ease-in-out infinite}
+.up-cta::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 2.4s infinite;pointer-events:none}
+
+.up-guarantee{margin-top:12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;color:var(--gold)}
+.up-decline{display:block;width:100%;margin-top:12px;padding:6px;background:transparent;border:0;font-size:13px;font-weight:500;color:var(--up-muted);text-decoration:underline;text-underline-offset:2px;text-align:center;min-height:44px}
+</style>
+</head>
+<body>
+<main class="up-page">
+  <div class="up-wrap">
+    <header>
+      <div class="notice gold">
+        <p>👑 FINAL STEP · The last upgrade of this protocol</p>
+      </div>
+      <div class="prog-top">
+        <div>
+          <p class="prog-eyebrow">VIP Module</p>
+          <p class="prog-step">Final Step · 7 of 7</p>
+        </div>
+        <span class="prog-pct">99%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:99%"></div></div>
+    </header>
+
+    <section class="up-shell up-fade">
+      <div class="status">
+        <span class="status-dot"></span>
+        <p class="status-label">Status: VIP Access Reserved</p>
+      </div>
+      <h1>Get the Complete VIP Protocol</h1>
+      <p class="up-intro">This is the only upgrade that keeps everything open. The <strong>VIP Protocol</strong> gives you lifetime access, direct expert support and every future update — no extra payments, ever.</p>
+
+      <!-- VIP card -->
+      <div class="vip-card">
+        <p class="vip-label"><span>👑 VIP Members Get</span></p>
+        <ul class="vip-list">
+          <li class="vip-item"><span class="v-icon">♾️</span><span class="v-text">Lifetime access to every module and upsell</span></li>
+          <li class="vip-item"><span class="v-icon">🧑‍⚕️</span><span class="v-text">Direct 1-on-1 support with the protocol team</span></li>
+          <li class="vip-item"><span class="v-icon">🆕</span><span class="v-text">Every future update included for free</span></li>
+          <li class="vip-item"><span class="v-icon">🚀</span><span class="v-text">Priority access to new protocols before release</span></li>
+        </ul>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar"><p class="icon">♾️</p><p class="label">Lifetime</p></div>
+        <div class="pillar"><p class="icon">🧑‍⚕️</p><p class="label">Support</p></div>
+        <div class="pillar"><p class="icon">👑</p><p class="label">All Access</p></div>
+      </div>
+
+      <div class="selection">
+        <div class="sel-row">
+          <span class="sel-icon">👑</span>
+          <div class="sel-content">
+            <p class="sel-title">Yes, Upgrade Me to VIP Protocol</p>
+            <p class="sel-detail">Lifetime access · Priority support · All future updates</p>
+          </div>
+          <span class="sel-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7"/></svg></span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="up-price" id="price-box">
+          <span>One-time payment</span>
+          <strong>$159.90</strong>
+        </div>
+        <a id="accept-btn" href="" class="up-cta">YES, UNLOCK VIP ACCESS →</a>
+        <p class="up-guarantee">👑 One-time payment · Lifetime access · 90-Day Guarantee</p>
+        <button id="decline-btn" class="up-decline" type="button">No, thanks — I'll finish with what I have</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="/js/tracking.js"></script>
+<script>
+(function(){
+  /* ── UTM + actions ── */
+  var CHECKOUT="";           /* link de checkout (vazio por enquanto) */
+  var NEXT="/thanks";        /* fim do funil */
+  function appendUtms(url){try{var d=new URL(url);var sp=new URLSearchParams(window.location.search);sp.forEach(function(v,k){if(!d.searchParams.has(k))d.searchParams.set(k,v)});return d.toString()}catch(e){return url}}
+  function hasUtm(){return window.location.search.length>1}
+
+  var buyHref=CHECKOUT?appendUtms(CHECKOUT):"";
+  if(buyHref&&window.withSck)buyHref=withSck(buyHref);
+  var acceptBtn=document.getElementById("accept-btn");
+  var declineBtn=document.getElementById("decline-btn");
+  if(buyHref)acceptBtn.href=buyHref;
+
+  if(buyHref&&hasUtm()){
+    document.getElementById("price-box").style.display="none";
+    setTimeout(function(){acceptBtn.click()},14000);
+  }
+
+  acceptBtn.addEventListener("click",function(e){
+    e.preventDefault();
+    window.location.href=(buyHref?buyHref:NEXT)+window.location.search+window.location.hash;
+  });
+  declineBtn.addEventListener("click",function(){
+    var dest=(hasUtm()&&buyHref)?buyHref:NEXT;
+    window.location.href=dest+window.location.search+window.location.hash;
+  });
+})();
+</script>
+</body>
+</html>
