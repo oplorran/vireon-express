@@ -50,6 +50,30 @@
     };
   }
 
+  function visitorId() {
+    try {
+      var v = localStorage.getItem('vireon_vid');
+      if (!v) { v = 'v_' + Math.random().toString(36).slice(2, 11) + Date.now(); localStorage.setItem('vireon_vid', v); }
+      return v;
+    } catch(e) { return null; }
+  }
+
+  window.vireonVisitorId = visitorId;
+  window.vireonCookies = readFbcFbp;
+  window.vireonEventId = genEventId;
+  window.vireonApiBase = API_BASE;
+
+  /* ── sck = visitor_id: links the PerfectPay sale back to the lead ── */
+  window.withSck = function(url) {
+    var vid = visitorId();
+    if (!vid) return url;
+    try {
+      var d = new URL(url);
+      if (!d.searchParams.has('sck')) d.searchParams.set('sck', vid);
+      return d.toString();
+    } catch(e) { return url; }
+  };
+
   window.fireEvent = function(eventName, data) {
     data = data || {};
     var eventId = genEventId();

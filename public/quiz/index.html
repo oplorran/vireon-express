@@ -358,19 +358,36 @@ function visitorId(){
   }catch(e){return 'v_anon';}
 }
 
+function utmParams(){
+  var p={};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','ref'].forEach(function(k){
+    var v=params.get(k); if(v) p[k]=v;
+  });
+  return p;
+}
+
 function sendLeadData(event){
   try{
+    var ck=(window.vireonCookies&&window.vireonCookies())||{};
     var payload={
       event:event,
+      step:event,
       visitor_id:visitorId(),
+      utms:utmParams(),
+      fbc:ck.fbc, fbp:ck.fbp,
       name:S.leadName,email:S.leadEmail,
       quiz_answers:Object.assign({},S.answers,{ageBand:S.ageBand,age:S.age,weight:S.weight,unit:S.unit}),
       age_band:S.ageBand||String(S.age),
       weight:Math.round(S.unit==='lb'?S.weight*2.20462:S.weight)+' '+S.unit,
       url:location.href, ts:new Date().toISOString()
     };
+    if(event==='lead'){
+      var eid=Date.now()+'_'+Math.random().toString(36).slice(2,11);
+      payload.capi_event_id=eid;
+      if(typeof fbq==='function') fbq('track','Lead',{},{eventID:eid});
+    }
     var base = isMirror ? 'https://vireonmax.com' : '';
-    fetch(base+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).catch(function(){});
+    fetch(base+'/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(function(){});
   }catch(e){}
 }
 

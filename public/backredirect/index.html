@@ -117,6 +117,7 @@ a{text-decoration:none}
   }
 
   var checkoutUrl=withUtms("https://go.centerpag.com/PPU38CQHH9E");
+  if(window.withSck)checkoutUrl=withSck(checkoutUrl);
   document.getElementById("claim").href=checkoutUrl;
 
   /* ── 10-minute countdown ── */

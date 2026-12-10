@@ -436,9 +436,36 @@ button{cursor:pointer;font:inherit;border:none;background:none}
   function patchLinks(){
     ["cta-complete","cta-essential","cta-complete-final","cta-essential-final","sticky-complete","sticky-essential"].forEach(function(id){
       var el=document.getElementById(id);
-      if(el)el.href=appendUtms(el.href);
+      if(el)el.href=window.withSck?withSck(appendUtms(el.href)):appendUtms(el.href);
     });
   }
+
+  /* ── InitiateCheckout: browser pixel + CAPI, deduped by eventID ── */
+  ["cta-complete","cta-essential","cta-complete-final","cta-essential-final","sticky-complete","sticky-essential"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.addEventListener("click",function(){
+      if(window.withSck)el.href=withSck(appendUtms(el.href));
+      var complete=id.indexOf("complete")>=0;
+      var value=complete?23.00:14.90;
+      var content=complete?"Vireon Complete":"Vireon Essential";
+      var eid=window.vireonEventId?vireonEventId():String(Date.now());
+      try{if(typeof fbq==="function")fbq("track","InitiateCheckout",{value:value,currency:"USD",content_name:content},{eventID:eid})}catch(e){}
+      try{
+        var ck=(window.vireonCookies&&vireonCookies())||{};
+        var vid=window.vireonVisitorId&&vireonVisitorId();
+        if(!vid)return;
+        fetch((window.vireonApiBase||"")+"/api/lead",{
+          method:"POST",headers:{"Content-Type":"application/json"},keepalive:true,
+          body:JSON.stringify({
+            visitor_id:vid,step:"checkout",plan:complete?"complete":"essential",
+            fbc:ck.fbc,fbp:ck.fbp,
+            capi_event:"InitiateCheckout",capi_event_id:eid,capi_value:value,capi_content:content
+          })
+        }).catch(function(){});
+      }catch(e){}
+    });
+  });
 
   /* ── Render bonuses ── */
   var bg=document.getElementById("bonus-grid");

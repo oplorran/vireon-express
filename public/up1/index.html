@@ -153,6 +153,7 @@ a{text-decoration:none}
   function hasUtm(){return window.location.search.length>1}
 
   var buyHref=appendUtms("https://go.centerpag.com/PPU38CQHLI3?upsell=true");
+  if(window.withSck)buyHref=withSck(buyHref);
   var acceptBtn=document.getElementById("accept-btn");
   var declineBtn=document.getElementById("decline-btn");
   acceptBtn.href=buyHref;
