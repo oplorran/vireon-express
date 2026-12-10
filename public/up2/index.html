@@ -140,7 +140,7 @@ a{text-decoration:none}
           <span>One-time payment</span>
           <strong>$55.18</strong>
         </div>
-        <a id="accept-btn" href="https://go.centerpag.com/PPU38CQHQE4?upsell=true" class="up-cta">YES, ADD THE MANUAL →</a>
+        <a id="accept-btn" href="https://go.centerpag.com/PPU38CQHLI8?upsell=true" class="up-cta">YES, ADD THE MANUAL →</a>
         <p class="up-guarantee">⏳ This offer won't appear again</p>
         <button id="decline-btn" class="up-decline" type="button">No, thanks — I'll skip this one</button>
       </div>
@@ -179,7 +179,7 @@ a{text-decoration:none}
   function appendUtms(url){try{var d=new URL(url);var sp=new URLSearchParams(window.location.search);sp.forEach(function(v,k){if(!d.searchParams.has(k))d.searchParams.set(k,v)});return d.toString()}catch(e){return url}}
   function hasUtm(){return window.location.search.length>1}
 
-  var buyHref=appendUtms("https://go.centerpag.com/PPU38CQHQE4?upsell=true");
+  var buyHref=appendUtms("https://go.centerpag.com/PPU38CQHLI8?upsell=true");
   var acceptBtn=document.getElementById("accept-btn");
   var declineBtn=document.getElementById("decline-btn");
   acceptBtn.href=buyHref;
