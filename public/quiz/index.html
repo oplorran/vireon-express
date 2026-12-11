@@ -348,11 +348,11 @@ var isMirror = params.has('twrclid') || params.has('twr_test') || CANONICAL.inde
 /* ── VSL (etapa 11) — mesmo player do funil principal ── */
 var VSL_QUIZ = {
   account:'d331dfa7-f65a-427e-934f-2c0eb96fde35',
-  idVideo:'6af4af893b8119193afcee74',
-  elementId:'vid_6af4af893b8119193afcee74',
+  idVideo:'6af363ef05e11b886f13c5ea',
+  elementId:'vid_6af363ef05e11b886f13c5ea',
   delay:75
 };
-var vslTimer=null, vslScriptEl=null;
+var vslTimer=null, vslScriptEl=null, vslHookTimer=null;
 
 function mountVsl(){
   var host=document.getElementById(VSL_QUIZ.elementId);
@@ -364,19 +364,42 @@ function mountVsl(){
   s.onerror=function(){unlockVsl();};
   vslScriptEl=s;
   document.head.appendChild(s);
+  hookVslVideoEnd();
+}
+
+/* O VTurb remove o div host e injeta o <video> dentro de #vsl-container, trocando
+   esse elemento conforme carrega. Como "ended" nao borbulha, escutamos na fase de
+   captura no container, que e estavel — assim pegamos o video atual e os futuros. */
+function hookVslVideoEnd(){
+  var wrap=document.getElementById('vsl-container');
+  if(!wrap)return;
+  if(wrap.__vireonHooked)return;
+  wrap.__vireonHooked=true;
+  wrap.addEventListener('ended',function(e){
+    if(e.target&&e.target.tagName==='VIDEO')unlockVsl();
+  },true);
+  /* Se o usuario ja assistiu antes de montar, libera na hora. */
+  var check=function(){
+    if(S.stage!=='vsl'||S.vslUnlocked||!wrap.__vireonHooked)return;
+    var v=wrap.querySelector('video');
+    if(v&&v.duration&&v.duration-v.currentTime<=0)unlockVsl();
+  };
+  clearInterval(vslHookTimer);
+  vslHookTimer=setInterval(check,500);
 }
 
 function unlockVsl(){
   if(S.vslUnlocked) return;
   S.vslUnlocked=true;
   clearTimeout(vslTimer);
+  clearInterval(vslHookTimer);
   var cta=document.getElementById('vsl-cta');
   var msg=document.getElementById('vsl-msg');
   if(cta)cta.classList.remove('hidden');
   if(msg)msg.classList.add('hidden');
 }
 
-/* VTurb reporta o fim do vídeo por postMessage */
+/* Rede de seguranca: mantem o caminho postMessage para players que o emitem */
 window.addEventListener('message',function(e){
   if(S.stage!=='vsl')return;
   var d=e.data;

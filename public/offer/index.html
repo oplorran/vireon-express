@@ -196,8 +196,8 @@ button{cursor:pointer;font:inherit;border:none;background:none}
     <h1 style="margin:16px 0 4px;text-align:center;font-size:22px;font-weight:700;line-height:1.3;color:#1a1a1a">Your protocol is ready</h1>
     <p style="margin-bottom:16px;text-align:center;font-size:13px;color:#666">The specialist has one last message for you.</p>
     <div class="vsl-wrap" id="vsl-container">
-      <div id="vid_6af363ef05e11b886f13c5ea" style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
-      <script src="https://scripts.converteai.net/d331dfa7-f65a-427e-934f-2c0eb96fde35/players/6af363ef05e11b886f13c5ea/player.js" async></script>
+      <div id="vid_6af4af893b8119193afcee74" style="position:absolute;top:0;left:0;width:100%;height:100%"></div>
+      <script src="https://scripts.converteai.net/d331dfa7-f65a-427e-934f-2c0eb96fde35/players/6af4af893b8119193afcee74/player.js" async></script>
     </div>
     <p id="watch-msg" style="min-height:20px;margin-top:8px;text-align:center;font-size:12px;color:#666">Watch the message — your offer opens right below.</p>
   </div>
@@ -565,7 +565,32 @@ button{cursor:pointer;font:inherit;border:none;background:none}
   var already=document.cookie.split(";").some(function(c){return c.trim()==="vireon_pitch=1"})||new URLSearchParams(window.location.search).get("open")==="1";
   if(already){reveal()}else{var revealTimer=setTimeout(reveal,233000)}
 
-  /* Listen for VTurb video end */
+  /* Listen for the real end of the video.
+     The VTurb player does NOT send an "ended" postMessage: it replaces our host
+     div and injects (and swaps) the <video> inside #vsl-container. Media events
+     like "ended" do not bubble, so we listen on the container in the capture
+     phase — stable across player re-renders — and also handle the case where the
+     viewer already watched the whole thing. */
+  function hookVideoEnd(){
+    var wrap=document.getElementById("vsl-container");
+    if(!wrap||wrap.__vireonHooked)return false;
+    wrap.__vireonHooked=true;
+    wrap.addEventListener("ended",function(e){
+      if(e.target&&e.target.tagName==="VIDEO")reveal();
+    },true);
+    var v=wrap.querySelector("video");
+    if(v&&v.duration&&v.duration-v.currentTime<=0)reveal();
+    return true;
+  }
+  if(!already){
+    if(!hookVideoEnd()){
+      var hookTimer=setInterval(function(){
+        if(hookVideoEnd()||revealed)clearInterval(hookTimer);
+      },500);
+    }
+  }
+
+  /* Belt and braces: keep the postMessage path for players that do emit it. */
   window.addEventListener("message",function(e){
     try{if(e.data&&(e.data.type==="ended"||e.data.event==="ended"||(typeof e.data==="string"&&e.data.indexOf("ended")>=0)))reveal()}catch(ex){}
   });
