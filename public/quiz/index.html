@@ -13,7 +13,7 @@ input{font-family:inherit}
 img{display:block;max-width:100%}
 
 /* ── Layout ── */
-.shell{max-width:440px;margin:0 auto;padding:24px 24px;display:flex;flex-direction:column;align-items:center}
+.shell{width:100%;max-width:440px;margin:0 auto;padding:24px 24px;display:flex;flex-direction:column;align-items:center}
 
 /* ── Fixed header ── */
 .hdr{position:fixed;top:0;left:0;right:0;z-index:50;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -68,10 +68,16 @@ img{display:block;max-width:100%}
 /* ── Fixed bottom CTA ── */
 .bottom-bar{
   position:fixed;bottom:0;left:0;right:0;z-index:40;
-  background:#fff;border-top:1px solid #e8e8e8;padding:12px 24px;
+  background:#fff;border-top:1px solid #e8e8e8;
+  padding:12px 24px calc(12px + env(safe-area-inset-bottom));
   box-shadow:0 -4px 12px rgba(0,0,0,.05);
 }
 .bottom-bar .shell{padding:0}
+.bottom-bar .green-btn{margin-top:0}
+
+/* ── VSL player ── */
+.vsl-wrap{position:relative;width:100%;padding-top:133.33%;background:#000;border-radius:12px;overflow:hidden}
+.vsl-wrap>div{position:absolute;top:0;left:0;width:100%;height:100%}
 
 /* ── Stepper control ── */
 .stepper{
@@ -339,7 +345,74 @@ var params = new URLSearchParams(location.search);
 var CANONICAL = ['vireonmax.com','www.vireonmax.com','localhost'];
 var isMirror = params.has('twrclid') || params.has('twr_test') || CANONICAL.indexOf(location.hostname)===-1;
 
+/* ── VSL (etapa 11) — mesmo player do funil principal ── */
+var VSL_QUIZ = {
+  account:'d331dfa7-f65a-427e-934f-2c0eb96fde35',
+  idVideo:'6af4af893b8119193afcee74',
+  elementId:'vid_6af4af893b8119193afcee74',
+  delay:75
+};
+var vslTimer=null, vslScriptEl=null;
+
+function mountVsl(){
+  var host=document.getElementById(VSL_QUIZ.elementId);
+  if(!host) return;
+  if(vslScriptEl && vslScriptEl.parentNode) vslScriptEl.parentNode.removeChild(vslScriptEl);
+  var s=document.createElement('script');
+  s.src='https://scripts.converteai.net/'+VSL_QUIZ.account+'/players/'+VSL_QUIZ.idVideo+'/player.js';
+  s.async=true;
+  s.onerror=function(){unlockVsl();};
+  vslScriptEl=s;
+  document.head.appendChild(s);
+}
+
+function unlockVsl(){
+  if(S.vslUnlocked) return;
+  S.vslUnlocked=true;
+  clearTimeout(vslTimer);
+  var cta=document.getElementById('vsl-cta');
+  var msg=document.getElementById('vsl-msg');
+  if(cta)cta.classList.remove('hidden');
+  if(msg)msg.classList.add('hidden');
+}
+
+/* VTurb reporta o fim do vídeo por postMessage */
+window.addEventListener('message',function(e){
+  if(S.stage!=='vsl')return;
+  var d=e.data;
+  var isEnd = d && (d.type==='ended' || d.event==='ended' ||
+    (typeof d==='string' && d.indexOf('ended')>=0));
+  if(isEnd) unlockVsl();
+});
+
+/* ── Answers persistence (a /offer lê daqui) ── */
+function saveAnswer(stepKey,value){
+  try{
+    var raw=localStorage.getItem('esquiz_quiz_answers');
+    var all=raw?JSON.parse(raw):{};
+    all[String(stepKey)]=value;
+    localStorage.setItem('esquiz_quiz_answers',JSON.stringify(all));
+  }catch(e){}
+}
+
+/* Chave 2 = "age_weight" (formato lido pela página de oferta) */
+function saveAgeWeight(){
+  var label=(S.ageBand||String(S.age)+' years');
+  var shown=S.unit==='lb'?Math.round(S.weight*2.20462):Math.round(S.weight);
+  saveAnswer(2,label+' \u00b7 '+shown+' '+S.unit);
+}
+
+function saveAllAnswers(){
+  saveAgeWeight();
+  try{
+    sessionStorage.setItem('vireon_answers',JSON.stringify(Object.assign({},S.answers,{
+      ageBand:S.ageBand,age:S.age,weight:S.weight,unit:S.unit
+    })));
+  }catch(e){}
+}
+
 function goOffer(){
+  saveAllAnswers();
   sendLeadData('quiz_completed');
   try{localStorage.setItem('esquiz_quiz_completed','1')}catch(e){}
   if(isMirror){
@@ -430,8 +503,8 @@ function sectionLabel(){
 /* ── Navigation ── */
 function advance(){
   var c=S.stage;
-  if(c==='age'){S.stage='weight';}
-  else if(c==='weight'){S.stage='question';S.qIdx=0;}
+  if(c==='age'){saveAgeWeight();S.stage='weight';}
+  else if(c==='weight'){saveAgeWeight();S.stage='question';S.qIdx=0;}
   else if(c==='question'){
     if(S.qIdx===Qi('duration')){S.stage='saved';}
     else if(S.qIdx===Qi('allergy')){S.stage='confirmed';}
@@ -509,11 +582,6 @@ function bottomBarHTML(label,onclick,disabled){
 /* ── DOMAIN FIXES for email typo detection ── */
 var DOMAIN_FIXES={"gmial.com":"gmail.com","gmal.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gnail.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","hotmial.com":"hotmail.com","hotmal.com":"hotmail.com","hotmail.co":"hotmail.com","hotmail.con":"hotmail.com","yahooo.com":"yahoo.com","yaho.com":"yahoo.com","yahoo.co":"yahoo.com","yahoo.con":"yahoo.com","outlok.com":"outlook.com","outlook.co":"outlook.com","iclod.com":"icloud.com","icloud.co":"icloud.com","icloud.con":"icloud.com","aol.co":"aol.com"};
 function suggestEmail(v){var e=v.trim().toLowerCase(),at=e.lastIndexOf('@');if(at<1)return null;var fix=DOMAIN_FIXES[e.slice(at+1)];return fix?e.slice(0,at+1)+fix:null;}
-
-var VSL_ACCOUNT='d331dfa7-f65a-427e-934f-2c0eb96fde35';
-var VSL_QUIZ_ID='6af4af893b8119193afcee74';
-var VSL_WAIT_HTML='<p style="text-align:center;font-size:13px;color:#666;margin-top:12px">⏳ Watch the video — a button will appear when it\'s done</p>';
-var VSL_CTA_HTML='<button class="green-btn animate-in" onclick="QUIZ.advance()">Continue</button>';
 
 /* ═══════════════════ RENDER ═══════════════════ */
 function render(){
@@ -596,7 +664,7 @@ function render(){
   /* ── SAVED (e5) ── */
   else if(S.stage==='saved'){
     html+=simpleTopHTML();
-    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:40px 24px 40px;padding-top:64px">';
+    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:64px 0 40px">';
     html+='<div class="shell">';
     html+='<div class="trans-check"><span>✓</span></div>';
     html+='<h2 class="trans-title">✅ Profile saved</h2>';
@@ -612,7 +680,7 @@ function render(){
   /* ── CONFIRMED (e10) ── */
   else if(S.stage==='confirmed'){
     html+=simpleTopHTML();
-    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:40px 24px 40px;padding-top:64px">';
+    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:64px 0 40px">';
     html+='<div class="shell">';
     html+='<div class="trans-check"><span>✓</span></div>';
     html+='<h2 class="trans-title">✅ 3 out of 4 ingredients confirmed</h2>';
@@ -644,21 +712,21 @@ function render(){
 
   /* ── VSL (e11) ── */
   else if(S.stage==='vsl'){
-    html+='<div style="padding-top:16px"><div class="shell">';
+    html+='<div style="padding:16px 0 40px"><div class="shell">';
     html+=drBadgeHTML();
     html+='<h2 class="step-title" style="margin-top:16px;font-size:22px">Watch this video before you continue</h2>';
     html+='<p class="step-help" style="margin-bottom:16px">The specialist explains exactly how it works.</p>';
-    html+='<div style="width:100%;margin-bottom:12px"><vturb-smartplayer id="vid-'+VSL_QUIZ_ID+'" style="display:block;margin:0 auto;width:100%;max-width:400px">'
-      +'<div class="vturb-player-placeholder" style="position:relative;width:100%;padding:133.33333333333331% 0 0;z-index:0;background:#000"></div>'
-      +'</vturb-smartplayer></div>';
-    html+='<div id="vslCta">'+(S.vslUnlocked ? VSL_CTA_HTML : VSL_WAIT_HTML)+'</div>';
+    html+='<div class="vsl-wrap" id="vsl-container"><div id="'+VSL_QUIZ.elementId+'"></div></div>';
+    html+='<div id="vsl-cta" style="width:100%" class="'+(S.vslUnlocked?'':'hidden')+'">'
+      +'<button class="green-btn animate-in" style="margin-top:20px" onclick="QUIZ.advance()">Continue</button></div>';
+    html+='<p id="vsl-msg" class="'+(S.vslUnlocked?'hidden':'')+'" style="text-align:center;font-size:13px;color:#666;margin-top:16px">⏳ Watch the video — a button will appear when it\'s done</p>';
     html+='</div></div>';
   }
 
   /* ── CALIBRATED (e17) ── */
   else if(S.stage==='calibrated'){
     html+=simpleTopHTML();
-    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:40px 24px 40px;padding-top:64px">';
+    html+='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;padding:64px 0 40px">';
     html+='<div class="shell">';
     html+='<div class="trans-check"><span>✓</span></div>';
     html+='<h2 class="trans-title">✅ Dose calibrated</h2>';
@@ -837,22 +905,11 @@ function render(){
   if(S.stage==='loading') startLoading();
 
   if(S.stage==='vsl'){
-    if(!window.__vslScript){
-      window.__vslScript=true;
-      var vs=document.createElement('script');
-      vs.src='https://scripts.converteai.net/'+VSL_ACCOUNT+'/players/'+VSL_QUIZ_ID+'/v4/player.js';
-      vs.async=true;
-      document.head.appendChild(vs);
-    }
-    var unlockVsl=function(){
-      if(S.vslUnlocked)return;
-      S.vslUnlocked=true;
-      var cta=document.getElementById('vslCta');
-      if(cta)cta.innerHTML=VSL_CTA_HTML;
-    };
-    var vp=document.getElementById('vid-'+VSL_QUIZ_ID);
-    if(vp)vp.addEventListener('video:ended',unlockVsl);
-    if(!S.vslTimer)S.vslTimer=setTimeout(unlockVsl,75000);
+    S.vslUnlocked=false;
+    mountVsl();
+    /* Safety net: unlock even if the player never reports the end. */
+    clearTimeout(vslTimer);
+    vslTimer=setTimeout(function(){unlockVsl()},VSL_QUIZ.delay*1000);
   }
 
   if(S.stage==='lead'){
@@ -966,10 +1023,12 @@ window.QUIZ={
   pickAge:function(band){
     S.ageBand=band;
     if(AGE_MIDS[band])S.age=AGE_MIDS[band];
+    saveAgeWeight();
     render();
   },
   ageStep:function(d){
     S.age=Math.min(95,Math.max(18,S.age+d));
+    saveAgeWeight();
     render();
   },
   setUnit:function(u){S.unit=u;render();},
@@ -979,6 +1038,7 @@ window.QUIZ={
     var max=S.unit==='lb'?Math.round(200*2.20462):200;
     var target=Math.min(max,Math.max(min,shown+d));
     S.weight=S.unit==='lb'?target/2.20462:target;
+    saveAgeWeight();
     render();
   },
 
@@ -989,9 +1049,11 @@ window.QUIZ={
       var idx=sel.indexOf(opt);
       if(idx===-1){sel.push(opt);}else{sel.splice(idx,1);}
       S.answers[q.id]=sel;
+      saveAnswer(STEP_OF_Q[qIdx],sel.slice());
       render();return;
     }
     S.answers[q.id]=[opt];
+    saveAnswer(STEP_OF_Q[qIdx],[opt]);
     if(q.id==='water'){render();showCalibrationToast();return;}
     if(q.id==='allergy'){render();showExitModal();return;}
     setTimeout(advance,500);
