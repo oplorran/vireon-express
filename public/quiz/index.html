@@ -510,6 +510,11 @@ function bottomBarHTML(label,onclick,disabled){
 var DOMAIN_FIXES={"gmial.com":"gmail.com","gmal.com":"gmail.com","gmai.com":"gmail.com","gamil.com":"gmail.com","gnail.com":"gmail.com","gmail.co":"gmail.com","gmail.con":"gmail.com","gmail.cm":"gmail.com","hotmial.com":"hotmail.com","hotmal.com":"hotmail.com","hotmail.co":"hotmail.com","hotmail.con":"hotmail.com","yahooo.com":"yahoo.com","yaho.com":"yahoo.com","yahoo.co":"yahoo.com","yahoo.con":"yahoo.com","outlok.com":"outlook.com","outlook.co":"outlook.com","iclod.com":"icloud.com","icloud.co":"icloud.com","icloud.con":"icloud.com","aol.co":"aol.com"};
 function suggestEmail(v){var e=v.trim().toLowerCase(),at=e.lastIndexOf('@');if(at<1)return null;var fix=DOMAIN_FIXES[e.slice(at+1)];return fix?e.slice(0,at+1)+fix:null;}
 
+var VSL_ACCOUNT='d331dfa7-f65a-427e-934f-2c0eb96fde35';
+var VSL_QUIZ_ID='6af4af893b8119193afcee74';
+var VSL_WAIT_HTML='<p style="text-align:center;font-size:13px;color:#666;margin-top:12px">⏳ Watch the video — a button will appear when it\'s done</p>';
+var VSL_CTA_HTML='<button class="green-btn animate-in" onclick="QUIZ.advance()">Continue</button>';
+
 /* ═══════════════════ RENDER ═══════════════════ */
 function render(){
   var app=document.getElementById('app');
@@ -643,13 +648,10 @@ function render(){
     html+=drBadgeHTML();
     html+='<h2 class="step-title" style="margin-top:16px;font-size:22px">Watch this video before you continue</h2>';
     html+='<p class="step-help" style="margin-bottom:16px">The specialist explains exactly how it works.</p>';
-    html+='<div style="width:100%;aspect-ratio:4/3;background:#f0f0f0;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:12px">'
-      +'<span style="color:#999;font-size:14px">Video player placeholder</span></div>';
-    if(!S.vslUnlocked){
-      html+='<p style="text-align:center;font-size:13px;color:#666;margin-top:12px">⏳ Watch the video — a button will appear when it\'s done</p>';
-    } else {
-      html+='<button class="green-btn animate-in" onclick="QUIZ.advance()">Continue</button>';
-    }
+    html+='<div style="width:100%;margin-bottom:12px"><vturb-smartplayer id="vid-'+VSL_QUIZ_ID+'" style="display:block;margin:0 auto;width:100%;max-width:400px">'
+      +'<div class="vturb-player-placeholder" style="position:relative;width:100%;padding:133.33333333333331% 0 0;z-index:0;background:#000"></div>'
+      +'</vturb-smartplayer></div>';
+    html+='<div id="vslCta">'+(S.vslUnlocked ? VSL_CTA_HTML : VSL_WAIT_HTML)+'</div>';
     html+='</div></div>';
   }
 
@@ -835,10 +837,22 @@ function render(){
   if(S.stage==='loading') startLoading();
 
   if(S.stage==='vsl'){
-    S.vslUnlocked=false;
-    setTimeout(function(){S.vslUnlocked=true;render();},75000);
-    /* For testing: unlock after 5s */
-    setTimeout(function(){S.vslUnlocked=true;render();},5000);
+    if(!window.__vslScript){
+      window.__vslScript=true;
+      var vs=document.createElement('script');
+      vs.src='https://scripts.converteai.net/'+VSL_ACCOUNT+'/players/'+VSL_QUIZ_ID+'/v4/player.js';
+      vs.async=true;
+      document.head.appendChild(vs);
+    }
+    var unlockVsl=function(){
+      if(S.vslUnlocked)return;
+      S.vslUnlocked=true;
+      var cta=document.getElementById('vslCta');
+      if(cta)cta.innerHTML=VSL_CTA_HTML;
+    };
+    var vp=document.getElementById('vid-'+VSL_QUIZ_ID);
+    if(vp)vp.addEventListener('video:ended',unlockVsl);
+    if(!S.vslTimer)S.vslTimer=setTimeout(unlockVsl,75000);
   }
 
   if(S.stage==='lead'){
