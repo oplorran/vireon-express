@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your Protocol Is Ready · Vireon</title>
 <meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://go.centerpag.com">
+<link rel="preconnect" href="https://checkout.centerpag.com">
+<link rel="dns-prefetch" href="https://go.centerpag.com">
+<link rel="dns-prefetch" href="https://checkout.centerpag.com">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f252e;background:#fff;-webkit-text-size-adjust:100%}
@@ -74,6 +78,9 @@ button{cursor:pointer;font:inherit;border:none;background:none}
 /* CTA buttons */
 .cta-buy{display:flex;min-height:56px;width:100%;align-items:center;justify-content:center;border-radius:12px;padding:0 20px;text-align:center;font-size:14px;font-weight:800;transition:transform .15s}
 .cta-buy:active{transform:scale(.98)}
+.cta-loading{pointer-events:none;opacity:.85}
+.cta-spin{display:inline-block;width:16px;height:16px;margin-right:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;animation:cta-spin .7s linear infinite}
+@keyframes cta-spin{to{transform:rotate(360deg)}}
 .cta-green{background:#15803d;color:#fff;box-shadow:0 10px 25px -5px rgba(21,128,61,.35)}
 .cta-outline{border:1px solid #dce0e5;background:#fff;color:#1f252e}
 
@@ -441,11 +448,31 @@ button{cursor:pointer;font:inherit;border:none;background:none}
     });
   }
 
+  /* ── Checkout tap feedback: CenterPag takes seconds to answer, so show progress and swallow repeat taps ── */
+  var ctaBusy=false;
+  function setLoading(el){
+    ctaBusy=true;
+    el.setAttribute("data-label",el.innerHTML);
+    el.classList.add("cta-loading");
+    el.innerHTML='<span class="cta-spin"></span>'+(el.id.indexOf("sticky")===0?"Opening…":"Opening secure checkout…");
+    setTimeout(resetLoading,8000);
+  }
+  function resetLoading(){
+    ctaBusy=false;
+    document.querySelectorAll(".cta-loading").forEach(function(a){
+      a.classList.remove("cta-loading");
+      if(a.hasAttribute("data-label"))a.innerHTML=a.getAttribute("data-label");
+    });
+  }
+  window.addEventListener("pageshow",function(e){if(e.persisted)resetLoading()});
+
   /* ── InitiateCheckout: browser pixel + CAPI, deduped by eventID ── */
   ["cta-complete","cta-essential","cta-complete-final","cta-essential-final","sticky-complete","sticky-essential"].forEach(function(id){
     var el=document.getElementById(id);
     if(!el)return;
-    el.addEventListener("click",function(){
+    el.addEventListener("click",function(e){
+      if(ctaBusy){e.preventDefault();return}
+      setLoading(el);
       if(window.withSck)el.href=withSck(appendUtms(el.href));
       var complete=id.indexOf("complete")>=0;
       var value=complete?23.00:14.90;
