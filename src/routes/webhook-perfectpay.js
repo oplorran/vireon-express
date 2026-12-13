@@ -130,9 +130,15 @@ async function handlePost(req, res) {
 
       // CAPI: Purchase (non-blocking, deduped by event_id)
       if (capiConfigured() && buyerEmail) {
-        const leadRow = visitorId
-          ? await pool.query(`SELECT fbc, fbp, ip_address, user_agent FROM leads WHERE visitor_id = $1`, [visitorId]).catch(() => ({ rows: [] }))
-          : { rows: [] };
+        // Upsells run on vireonmax.com while the lead was captured on the cloaker domain,
+        // so their sck is a different visitor_id; fall back to the buyer's lead by email.
+        const leadRow = await pool.query(
+          `SELECT fbc, fbp, ip_address, user_agent FROM leads
+            WHERE ($1::varchar IS NOT NULL AND visitor_id = $1) OR LOWER(email) = $2
+            ORDER BY (visitor_id = $1) DESC NULLS LAST, (fbc IS NOT NULL) DESC, updated_at DESC
+            LIMIT 1`,
+          [visitorId, buyerEmail],
+        ).catch(() => ({ rows: [] }));
         const lr = leadRow.rows ? leadRow.rows[0] || {} : {};
         const userData = userDataFromLead({
           email: buyerEmail, name, phone, visitor_id: visitorId,
