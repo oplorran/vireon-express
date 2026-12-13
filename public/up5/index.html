@@ -150,6 +150,7 @@ a{text-decoration:none}
 </main>
 
 <script src="/js/tracking.js?v=20261213"></script>
+<script src="/js/checkout-loading.js"></script>
 <script>
 (function(){
   /* ── Hormonal assessment ── */
@@ -179,6 +180,12 @@ a{text-decoration:none}
   var NEXT="/up6";           /* próximo upsell quando não há checkout */
   function appendUtms(url){try{var d=new URL(url);var sp=new URLSearchParams(window.location.search);sp.forEach(function(v,k){if(!d.searchParams.has(k))d.searchParams.set(k,v)});return d.toString()}catch(e){return url}}
   function hasUtm(){return window.location.search.length>1}
+  /* Navega mostrando o overlay quando o destino é checkout; se o script do
+   * overlay não estiver disponível, navega direto. */
+  function go(u){
+    if(window.vireonLoading&&window.vireonLoading.go)window.vireonLoading.go(u);
+    else window.location.href=u;
+  }
 
   var buyHref=CHECKOUT?appendUtms(CHECKOUT):"";
   if(buyHref&&window.withSck)buyHref=withSck(buyHref);
@@ -193,11 +200,11 @@ a{text-decoration:none}
 
   acceptBtn.addEventListener("click",function(e){
     e.preventDefault();
-    window.location.href=(buyHref?buyHref:NEXT)+window.location.search+window.location.hash;
+    go((buyHref?buyHref:NEXT)+window.location.search+window.location.hash);
   });
   declineBtn.addEventListener("click",function(){
     var dest=(hasUtm()&&buyHref)?buyHref:NEXT;
-    window.location.href=dest+window.location.search+window.location.hash;
+    go(dest+window.location.search+window.location.hash);
   });
 })();
 </script>
