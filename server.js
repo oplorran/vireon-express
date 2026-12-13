@@ -102,7 +102,14 @@ app.get('/start/*', (req, res) => {
 });
 
 // ── Static files (CSS, JS, images, etc.) ──
-app.use(express.static(PUBLIC, { maxAge: '7d', etag: true }));
+app.use(express.static(PUBLIC, {
+  maxAge: '7d',
+  etag: true,
+  setHeaders(res, filePath) {
+    // Cloudflare honours max-age; a 7d TTL on JS/CSS kept tracking fixes off the live funnel.
+    if (/\.(js|css)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=3600');
+  },
+}));
 
 app.listen(PORT, () => {
   console.log(`[vireon] server listening on :${PORT}`);
