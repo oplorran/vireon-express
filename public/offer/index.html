@@ -77,11 +77,7 @@ button{cursor:pointer;font:inherit;border:none;background:none}
 
 /* CTA buttons */
 .cta-buy{display:flex;min-height:56px;width:100%;align-items:center;justify-content:center;border-radius:12px;padding:0 20px;text-align:center;font-size:14px;font-weight:800;transition:transform .15s}
-.cta-buy:active{transform:scale(.98)}
-.cta-loading{pointer-events:none;opacity:.85}
-.cta-spin{display:inline-block;width:16px;height:16px;margin-right:8px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;vertical-align:-3px;animation:cta-spin .7s linear infinite}
-@keyframes cta-spin{to{transform:rotate(360deg)}}
-.cta-green{background:#15803d;color:#fff;box-shadow:0 10px 25px -5px rgba(21,128,61,.35)}
+.cta-buy:active{transform:scale(.98)}.cta-green{background:#15803d;color:#fff;box-shadow:0 10px 25px -5px rgba(21,128,61,.35)}
 .cta-outline{border:1px solid #dce0e5;background:#fff;color:#1f252e}
 
 /* Essential card */
@@ -448,23 +444,13 @@ button{cursor:pointer;font:inherit;border:none;background:none}
     });
   }
 
-  /* ── Checkout tap feedback: CenterPag takes seconds to answer, so show progress and swallow repeat taps ── */
+  /* ── Repeat taps restart the slow CenterPag redirect; the loading modal (checkout-loading.js) is the visual feedback ── */
   var ctaBusy=false;
-  function setLoading(el){
+  function setBusy(){
     ctaBusy=true;
-    el.setAttribute("data-label",el.innerHTML);
-    el.classList.add("cta-loading");
-    el.innerHTML='<span class="cta-spin"></span>'+(el.id.indexOf("sticky")===0?"Opening…":"Opening secure checkout…");
-    setTimeout(resetLoading,8000);
+    setTimeout(function(){ctaBusy=false},8000);
   }
-  function resetLoading(){
-    ctaBusy=false;
-    document.querySelectorAll(".cta-loading").forEach(function(a){
-      a.classList.remove("cta-loading");
-      if(a.hasAttribute("data-label"))a.innerHTML=a.getAttribute("data-label");
-    });
-  }
-  window.addEventListener("pageshow",function(e){if(e.persisted)resetLoading()});
+  window.addEventListener("pageshow",function(e){if(e.persisted)ctaBusy=false});
 
   /* ── InitiateCheckout: browser pixel + CAPI, deduped by eventID ── */
   ["cta-complete","cta-essential","cta-complete-final","cta-essential-final","sticky-complete","sticky-essential"].forEach(function(id){
@@ -472,7 +458,7 @@ button{cursor:pointer;font:inherit;border:none;background:none}
     if(!el)return;
     el.addEventListener("click",function(e){
       if(ctaBusy){e.preventDefault();return}
-      setLoading(el);
+      setBusy();
       if(window.withSck)el.href=withSck(appendUtms(el.href));
       var complete=id.indexOf("complete")>=0;
       var value=complete?23.00:14.90;
