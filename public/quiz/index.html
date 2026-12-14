@@ -439,7 +439,9 @@ function goOffer(){
   sendLeadData('quiz_completed');
   try{localStorage.setItem('esquiz_quiz_completed','1')}catch(e){}
   if(isMirror){
-    var u=new URL(location.href);u.searchParams.set('pg','offer');location.assign(u.toString());
+    var u=new URL('https://vireonmax.com/offer');
+    params.forEach(function(v,k){if(k!=='pg')u.searchParams.set(k,v)});
+    location.assign(u.toString());
   } else {
     location.href='/offer'+location.search;
   }
