@@ -142,10 +142,12 @@ h1{
   if (isMirror) {
     var cta = document.getElementById('ctaBtn');
     if (cta) {
+      /* The cloaker re-screens every ?pg= request and rejects real visitors on the
+         second page, so approved visitors continue on the canonical domain. */
       cta.addEventListener('click', function(e) {
         e.preventDefault();
-        var url = new URL(window.location.href);
-        url.searchParams.set('pg', 'quiz');
+        var url = new URL('https://vireonmax.com/quiz');
+        params.forEach(function(v, k){ if (k !== 'pg') url.searchParams.set(k, v); });
         window.location.assign(url.toString());
       });
     }

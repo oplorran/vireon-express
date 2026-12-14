@@ -343,7 +343,7 @@ var S = {
 /* ── Mirror detection ── */
 var params = new URLSearchParams(location.search);
 var CANONICAL = ['vireonmax.com','www.vireonmax.com','localhost'];
-var isMirror = params.has('twrclid') || params.has('twr_test') || CANONICAL.indexOf(location.hostname)===-1;
+var isMirror = CANONICAL.indexOf(location.hostname)===-1;
 
 /* ── VSL (etapa 11) — mesmo player do funil principal ── */
 var VSL_QUIZ = {
