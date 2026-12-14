@@ -152,6 +152,14 @@ h1{
   }
 })();
 </script>
-<script src="/js/tracking.js?v=20261213"></script>
+<script src="/js/tracking.js?v=20261213b"></script>
+<script>
+(function(){
+  if(!window.vireonHit)return;
+  vireonHit('land_view');
+  var cta=document.getElementById('ctaBtn');
+  if(cta)cta.addEventListener('click',function(){vireonHit('land_cta')});
+})();
+</script>
 </body>
 </html>

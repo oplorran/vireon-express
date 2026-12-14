@@ -4,6 +4,7 @@ const express = require('express');
 const lead = require('./src/routes/lead');
 const webhook = require('./src/routes/webhook-perfectpay');
 const unsub = require('./src/routes/unsubscribe');
+const hit = require('./src/routes/hit');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,6 +29,8 @@ app.get('/api/lead', lead.handleGet);
 
 app.post('/api/webhook/perfectpay', webhook.handlePost);
 app.get('/api/webhook/perfectpay', webhook.handleGet);
+
+app.post('/api/hit', express.text({ type: 'text/plain', limit: '2kb' }), hit.handlePost);
 
 app.get('/api/unsubscribe', unsub.handleGet);
 app.post('/api/unsubscribe', unsub.handlePost);

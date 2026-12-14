@@ -912,6 +912,9 @@ function render(){
 
   app.innerHTML=html;
 
+  var hitStep='quiz_'+(S.stage==='question'?'q'+S.qIdx:S.stage);
+  if(window.vireonHit)vireonHit(hitStep);else(window.__vhq=window.__vhq||[]).push(hitStep);
+
   /* Post-render hooks */
   if(S.stage==='saved'||S.stage==='confirmed'||S.stage==='calibrated'){
     setTimeout(function(){
@@ -1123,6 +1126,6 @@ render();
 
 })();
 </script>
-<script src="/js/tracking.js?v=20261213"></script>
+<script src="/js/tracking.js?v=20261213b"></script>
 </body>
 </html>

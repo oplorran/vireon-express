@@ -145,6 +145,17 @@ async function migrate() {
       created_at TIMESTAMPTZ DEFAULT NOW()
     )
   `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS funnel_counts (
+      bucket TIMESTAMPTZ NOT NULL,
+      step VARCHAR(40) NOT NULL,
+      mirror BOOLEAN NOT NULL,
+      inapp BOOLEAN NOT NULL,
+      hits INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (bucket, step, mirror, inapp)
+    )
+  `);
 }
 
 function ensureSchema() {

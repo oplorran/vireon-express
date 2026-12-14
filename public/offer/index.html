@@ -389,7 +389,7 @@ button{cursor:pointer;font:inherit;border:none;background:none}
   </div>
 </div>
 
-<script src="/js/tracking.js?v=20261213"></script>
+<script src="/js/tracking.js?v=20261213b"></script>
 <script src="/js/checkout-loading.js"></script>
 <script>
 (function(){
@@ -459,6 +459,7 @@ button{cursor:pointer;font:inherit;border:none;background:none}
     el.addEventListener("click",function(e){
       if(ctaBusy){e.preventDefault();return}
       setBusy();
+      if(window.vireonHit)vireonHit("offer_cta");
       if(window.withSck)el.href=withSck(appendUtms(el.href));
       var complete=id.indexOf("complete")>=0;
       var value=complete?23.00:14.90;
@@ -480,6 +481,8 @@ button{cursor:pointer;font:inherit;border:none;background:none}
       }catch(e){}
     });
   });
+
+  if(window.vireonHit)vireonHit("offer_view");
 
   /* ── Render bonuses ── */
   var bg=document.getElementById("bonus-grid");

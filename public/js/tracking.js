@@ -111,6 +111,26 @@
     } catch(e){}
   };
 
+  /* ── Funnel step counter (aggregated server-side, one hit per step per page load) ── */
+  var hitSent = {};
+  var hitCtx = {
+    mirror: location.hostname !== CANONICAL && location.hostname !== 'www.' + CANONICAL,
+    inapp: /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent || '')
+  };
+  window.vireonHit = function(step) {
+    if (!step || hitSent[step]) return;
+    hitSent[step] = true;
+    try {
+      var body = JSON.stringify({ step: step, mirror: hitCtx.mirror, inapp: hitCtx.inapp });
+      var url = API_BASE + '/api/hit';
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }))) return;
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: body, keepalive: true, mode: 'no-cors' }).catch(function(){});
+    } catch(e){}
+  };
+  /* Pages that render before this script loads queue their steps in window.__vhq */
+  (window.__vhq || []).forEach(window.vireonHit);
+  window.__vhq = [];
+
   window.trackingParams = function() {
     var p = {};
     try {
