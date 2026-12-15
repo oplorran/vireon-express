@@ -28,6 +28,16 @@ app.post('/api/lead', lead.handlePost);
 app.get('/api/lead', lead.handleGet);
 
 app.post('/api/webhook/perfectpay', webhook.handlePost);
+
+// Fila do Purchase (CAPI): envia a cada 1 min
+const capiQueue = require('./src/lib/capi-queue');
+setInterval(() => capiQueue.tick().catch((e) => console.error('[capi-queue] tick:', e.message)), 60 * 1000).unref();
+app.get('/api/admin/pixel-reconcile', async (req, res) => {
+  const expected = process.env.ADMIN_TOKEN || '';
+  if (!expected || req.query.key !== expected) return res.status(404).send('Not found');
+  try { res.set('Cache-Control', 'no-store'); res.json({ ok: true, ...(await capiQueue.report(parseInt(req.query.hours, 10) || 24)) }); }
+  catch (e) { res.status(500).json({ ok: false, error: e.message }); }
+});
 app.get('/api/webhook/perfectpay', webhook.handleGet);
 
 app.post('/api/hit', express.text({ type: 'text/plain', limit: '2kb' }), hit.handlePost);

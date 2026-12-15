@@ -183,6 +183,7 @@ function userDataFromLead(lead, overrides) {
 }
 
 module.exports = {
+  sendEvent,
   capiConfigured,
   eventId,
   sendLead,

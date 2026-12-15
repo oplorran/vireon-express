@@ -1,6 +1,7 @@
 const { getPool, ensureSchema } = require('../lib/db');
 const { normalizeEmail } = require('../lib/email');
-const { capiConfigured, eventId, sendPurchase, userDataFromLead } = require('../lib/capi');
+const { capiConfigured, userDataFromLead } = require('../lib/capi');
+const capiQueue = require('../lib/capi-queue');
 
 const STATUS = {
   '1': 'pending', '2': 'approved', '3': 'pending', '4': 'pending',
@@ -128,7 +129,7 @@ async function handlePost(req, res) {
         [visitorId, recipients],
       );
 
-      // CAPI: Purchase (non-blocking, deduped by event_id)
+      // CAPI: entra na fila (src/lib/capi-queue.js) — 1 Purchase por comprador com os upsells somados.
       if (capiConfigured() && buyerEmail) {
         // Upsells run on vireonmax.com while the lead was captured on the cloaker domain,
         // so their sck is a different visitor_id; fall back to the buyer's lead by email.
@@ -150,10 +151,10 @@ async function handlePost(req, res) {
           state: s(customer.state, 30),
           country: s(customer.country, 30),
         });
-        const eid = eventId();
         const amount = Number(body.sale_amount) || 0;
         const productLabel = s(product.name) || 'Vireon Protocol';
-        sendPurchase(userData, eid, amount, productLabel, code).catch(() => {});
+        await capiQueue.enqueue({ tx: code, email: buyerEmail, value: amount, contentName: productLabel, userData })
+          .catch((e) => console.error('[capi-queue] enqueue:', e.message));
       }
     }
 
